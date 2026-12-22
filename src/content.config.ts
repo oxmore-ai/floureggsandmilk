@@ -37,4 +37,13 @@ const recipes = defineCollection({
   }),
 });
 
-export const collections = { recipes };
+/** src/content/translations/<language>/<recipe>.md: the words only, in the same order as the English recipe. */
+const translations = defineCollection({
+  loader: glob({ pattern: '*/*.md', base: './src/content/translations' }),
+  schema: z.object({
+    title: z.string(), description: z.string(), makes: z.string(),
+    groups: z.array(z.string()), ingredients: z.array(z.string()), steps: z.array(z.string()),
+  }).strict(),
+});
+
+export const collections = { recipes, translations };

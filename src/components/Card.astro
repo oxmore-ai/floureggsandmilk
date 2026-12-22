@@ -1,13 +1,14 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Picture from './Picture.astro';
 import { duration } from '../lib/quantity';
-interface Props { recipe: CollectionEntry<'recipes'> }
-const { recipe: { id, data: r } } = Astro.props;
-const words = [r.title, r.description, ...r.tags, ...r.ingredients.flatMap((g) => g.items.map((i) => i.name))].join(' ').toLowerCase();
+import { WORDS, plain, url, type Lang } from '../lib/i18n';
+import type { Recipe } from '../lib/recipes';
+interface Props { recipe: Recipe; lang: Lang }
+const { lang, recipe: { id, data: r } } = Astro.props;
+const words = plain([r.title, r.description, ...r.tags.map((t) => WORDS[lang].tags[t]), ...r.ingredients.flatMap((g) => g.items.map((i) => i.name))].join(' '));
 ---
 <li class="card" data-tags={r.tags.join(',')} data-words={words}>
   <div class={`art ${r.color}`}><Picture art={r.art} /></div>
-  <h3><a href={`/recipes/${id}/`}>{r.title}</a></h3>
-  <p>{duration(r.prep + r.cook + r.rest)}, {r.makes}</p>
+  <h3><a href={url(lang, `/recipes/${id}/`)}>{r.title}</a></h3>
+  <p>{duration(r.prep + r.cook + r.rest, lang)}, {r.makes}</p>
 </li>

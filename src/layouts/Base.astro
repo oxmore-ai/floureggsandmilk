@@ -2,14 +2,16 @@
 import '@fontsource/caprasimo/400.css';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
-interface Props { title: string; description: string; image?: string; jsonLd?: object }
-const { title, description, image = '/images/home.png', jsonLd } = Astro.props;
-const path = Astro.url.pathname;
-const url = Astro.site && new URL(path, Astro.site).href;
-const nav = [['/recipes/', 'Recipes'], ['/basics/', 'Batter basics']];
+import { LANGS, WORDS, url, type Lang } from '../lib/i18n';
+interface Props { lang?: Lang; /** The address without its language folder. */ path?: string; title: string; description: string; image?: string; jsonLd?: object }
+const { lang = 'en', path = '/', title, description, image = '/images/home.png', jsonLd } = Astro.props;
+const t = WORDS[lang];
+const langs = Object.entries(LANGS) as [Lang, string][];
+const full = (l: Lang) => new URL(url(l, path), Astro.site).href;
+const nav = [['/recipes/', t.recipes], ['/basics/', t.basics]];
 ---
 <!doctype html>
-<html lang="en-GB">
+<html lang={lang === 'en' ? 'en-GB' : lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -20,31 +22,49 @@ const nav = [['/recipes/', 'Recipes'], ['/basics/', 'Batter basics']];
     <meta property="og:site_name" content="Flour, Eggs and Milk" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {url && <link rel="canonical" href={url} />}
-    {url && <meta property="og:url" content={url} />}
-    {url && <meta property="og:image" content={new URL(image, Astro.site).href} />}
-    {url && <meta name="twitter:card" content="summary_large_image" />}
+    {Astro.site && <link rel="canonical" href={full(lang)} />}
+    {Astro.site && <meta property="og:url" content={full(lang)} />}
+    {Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {Astro.site && <meta name="twitter:card" content="summary_large_image" />}
+    {Astro.site && langs.map(([l]) => <link rel="alternate" hreflang={l} href={full(l)} />)}
+    {Astro.site && <link rel="alternate" hreflang="x-default" href={full('en')} />}
     {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t.skip}</a>
     <header class="site band">
-      <a class="logo" href="/">Flour, Eggs <span>&amp;</span> Milk</a>
-      <nav aria-label="Main">
-        {nav.map(([href, text]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{text}</a>)}
+      <a class="logo" href={url(lang, '/')}>Flour, Eggs <span>&amp;</span> Milk</a>
+      <nav aria-label={t.mainNav}>
+        {nav.map(([href, text]) => <a href={url(lang, href)} aria-current={path === href ? 'page' : undefined}>{text}</a>)}
       </nav>
+      <details class="langs">
+        <summary><span class="sr">{t.language}:</span> {LANGS[lang]}</summary>
+        <ul>{langs.map(([l, name]) => <li><a href={url(l, path)} lang={l} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{name}</a></li>)}</ul>
+      </details>
     </header>
     <main id="main"><slot /></main>
     <footer class="site band">
       <div>
-        <a class="logo" href="/">Flour, Eggs <span>&amp;</span> Milk</a>
-        <p>Pancake recipes, thick, thin and everything in between.</p>
+        <a class="logo" href={url(lang, '/')}>Flour, Eggs <span>&amp;</span> Milk</a>
+        <p>{t.strap}</p>
       </div>
-      <nav aria-label="Footer">
-        {nav.map(([href, text]) => <a href={href}>{text}</a>)}
-        <a href="/recipes/?tag=Vegan">Vegan</a>
-        <a href="/recipes/?tag=Gluten-free">Gluten-free</a>
+      <nav aria-label={t.footerNav}>
+        {nav.map(([href, text]) => <a href={url(lang, href)}>{text}</a>)}
+        <a href={url(lang, '/recipes/?tag=Vegan')}>{t.tags.Vegan}</a>
+        <a href={url(lang, '/recipes/?tag=Gluten-free')}>{t.tags['Gluten-free']}</a>
       </nav>
     </footer>
   </body>
 </html>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.langs')!;
+  // Keep any search or filter when switching language
+  menu.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest('a');
+    if (a) a.search = location.search;
+  });
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+  menu.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); }
+  });
+</script>

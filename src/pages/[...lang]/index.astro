@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import Ratio from '../../components/Ratio.astro';
+import { hero } from '../../lib/art';
+import { WORDS, langPaths, toLang, url } from '../../lib/i18n';
+import { getRecipes } from '../../lib/recipes';
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const t = WORDS[lang];
+const recipes = await getRecipes(lang);
+---
+<Base lang={lang} path="/" title={`Flour, Eggs and Milk | ${t.homeTitle}`} description={t.homeDescription}>
+  <section class="hero">
+    <div class="band">
+      <div class="words">
+        <h1>{t.heading}</h1>
+        <p>{t.lead(recipes.length)}</p>
+        <a class="button" href={url(lang, '/recipes/')}>{t.browse}</a>
+        <a class="button quiet" href="#ratio">{t.workOut}</a>
+      </div>
+      <svg viewBox="0 0 780 640" role="img" aria-label={t.heroAlt} set:html={hero(t.flour, t.milk)} />
+    </div>
+  </section>
+  <section class="band" aria-labelledby="start">
+    <div class="split">
+      <h2 id="start">{t.start}</h2>
+      <a class="more" href={url(lang, '/recipes/')}>{t.all(recipes.length)}</a>
+    </div>
+    <ul class="cards">{recipes.slice(0, 6).map((r) => <Card recipe={r} lang={lang} />)}</ul>
+  </section>
+  <Ratio lang={lang} />
+</Base>

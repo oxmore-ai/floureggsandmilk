@@ -1,39 +1,43 @@
 ---
-const people = 4;
+import { WORDS, url, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = WORDS[lang];
 ---
 <section class="ratio" id="ratio" aria-labelledby="ratio-title">
   <div class="band">
     <div>
-      <h2 id="ratio-title">Same three ingredients, very different pancakes</h2>
-      <p>More milk makes a batter run thin. More flour makes it stand tall. More egg makes it puff. Pick a style and we’ll do the sums.</p>
+      <h2 id="ratio-title">{t.ratioTitle}</h2>
+      <p>{t.ratioText}</p>
       <fieldset class="pick">
-        <legend>Style</legend>
-        {[['thin', 'Thin'], ['fluffy', 'Fluffy'], ['puffed', 'Oven-puffed']].map(([v, t], i) => (
+        <legend>{t.style}</legend>
+        {Object.entries(t.styles).map(([v, t], i) => (
           <label><input type="radio" name="style" id={`style-${v}`} value={v} checked={i === 0} /><span>{t}</span></label>
         ))}
       </fieldset>
-      <div class="stepper" role="group" aria-label="Number of people">
-        <button type="button" id="fewer" aria-label="Fewer people">−</button>
-        <output id="people">{people} people</output>
-        <button type="button" id="extra" aria-label="More people">+</button>
+      <div class="stepper" role="group" aria-label={t.peopleLabel}>
+        <button type="button" id="fewer" aria-label={t.fewerPeople}>−</button>
+        <output id="people">{t.people(4)}</output>
+        <button type="button" id="extra" aria-label={t.morePeople}>+</button>
       </div>
     </div>
     <div aria-live="polite">
       <dl class="bars">
-        <div class="b-flour"><dt>Flour</dt><dd id="flour">120 g</dd><i style="width:40%"></i></div>
-        <div class="b-eggs"><dt>Eggs</dt><dd id="eggs">2</dd><i style="width:33.3%"></i></div>
-        <div class="b-milk"><dt>Milk</dt><dd id="milk">300 ml</dd><i style="width:100%"></i></div>
+        <div class="b-flour"><dt>{t.flour}</dt><dd id="flour">120 g</dd><i style="width:40%"></i></div>
+        <div class="b-eggs"><dt>{t.eggs}</dt><dd id="eggs">2</dd><i style="width:33.3%"></i></div>
+        <div class="b-milk"><dt>{t.milk}</dt><dd id="milk">300 ml</dd><i style="width:100%"></i></div>
       </dl>
-      <p id="extra-note">Add a pinch of salt and rest for 30 minutes. Try it with <a href="/recipes/lemon-and-sugar/">lemon and sugar</a>.</p>
+      <p id="extra-note">{t.notes.thin[0]}<a href={url(lang, '/recipes/lemon-and-sugar/')}>{t.notes.thin[1]}</a>.</p>
     </div>
   </div>
 </section>
 <script>
+  import { WORDS, toLang, url } from '../lib/i18n';
+  const lang = toLang(document.documentElement.lang), t = WORDS[lang];
   // Amounts for two people. Bars compare weight: one egg is about 50 g.
   const styles = {
-    thin: { flour: 60, eggs: 1, milk: 150, note: 'Add a pinch of salt and rest for 30 minutes. Try it with ', href: '/recipes/lemon-and-sugar/', link: 'lemon and sugar' },
-    fluffy: { flour: 120, eggs: 1, milk: 150, note: 'Add 1½ tsp of baking powder for every 120 g of flour. For more detail, see the ', href: '/recipes/blueberry/', link: 'blueberry pancakes' },
-    puffed: { flour: 50, eggs: 2, milk: 100, note: 'Bake in a very hot, well-buttered skillet, one pan for every four people. The full method is in the ', href: '/recipes/dutch-baby/', link: 'Dutch baby' },
+    thin: { flour: 60, eggs: 1, milk: 150, href: '/recipes/lemon-and-sugar/' },
+    fluffy: { flour: 120, eggs: 1, milk: 150, href: '/recipes/blueberry/' },
+    puffed: { flour: 50, eggs: 2, milk: 100, href: '/recipes/dutch-baby/' },
   };
   const $ = (id: string) => document.getElementById(id)!;
   const fewer = $('fewer') as HTMLButtonElement, extra = $('extra') as HTMLButtonElement;
@@ -41,15 +45,15 @@ const people = 4;
   function draw() {
     const key = document.querySelector<HTMLInputElement>('input[name=style]:checked')!.value as keyof typeof styles;
     const s = styles[key], k = people / 2;
-    $('people').textContent = `${people} people`;
+    $('people').textContent = t.people(people);
     $('flour').textContent = `${s.flour * k} g`;
     $('eggs').textContent = `${s.eggs * k}`;
     $('milk').textContent = `${s.milk * k} ml`;
     const weights = [s.flour, s.eggs * 50, s.milk], max = Math.max(...weights);
     document.querySelectorAll<HTMLElement>('.bars i').forEach((bar, i) => (bar.style.width = `${(weights[i] / max) * 100}%`));
     const a = document.createElement('a');
-    a.href = s.href; a.textContent = s.link;
-    $('extra-note').replaceChildren(s.note, a, '.');
+    a.href = url(lang, s.href); a.textContent = t.notes[key][1];
+    $('extra-note').replaceChildren(t.notes[key][0], a, '.');
     fewer.disabled = people <= 2; extra.disabled = people >= 12;
   }
   fewer.onclick = () => { people = Math.max(2, people - 2); draw(); };

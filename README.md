@@ -21,6 +21,16 @@ The build stops with a clear message if a field is missing or misspelt.
   the toppings and batter options are listed in `src/content.config.ts`.
 - `order`: the first six appear on the home page.
 
+## Languages
+
+The site is in English, French, German and Spanish. English is at the root and the others are at `/fr/`, `/de/` and `/es/`.
+
+- Recipe translations: `src/content/translations/<language>/<recipe>.md`, with the same file name as the English recipe.
+  They hold words only, in the same order as the English file. Amounts, times and artwork come from the English one.
+  The build stops if the number of ingredients or steps differs. A recipe with no translation shows in English with a note.
+- Menus and buttons: `src/lib/i18n.ts`. The batter tips page: `src/lib/basics.ts`.
+- To add a language, add it to `LANGS` in `src/lib/i18n.ts`; the type check then lists everything left to translate.
+
 ## Publish
 
 On Cloudflare Workers, connect the repository and use build command `npm run build` and deploy command

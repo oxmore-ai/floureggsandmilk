@@ -1,3 +1,5 @@
+import { WORDS, type Lang } from './i18n';
+
 export type Units = 'metric' | 'us';
 export interface Ingredient { qty?: number; unit?: string; name: string; cup?: number }
 
@@ -15,34 +17,39 @@ export function fraction(n: number): string {
   return `${whole || ''}${glyph}`;
 }
 
+/** French only uses the plural from two upwards: 1½ tasse, 2 tasses. */
+const isMany = (n: number, lang: Lang) => (lang === 'fr' ? n >= 1.95 : n > 1.05);
+
 const metric = (n: number) => (n >= 20 ? Math.round(n / 5) * 5 : Math.max(1, Math.round(n)));
 
-function cups(n: number): string {
-  if (n >= 0.24) return `${fraction(n)} ${n > 1.05 ? 'cups' : 'cup'}`;
+function cups(n: number, lang: Lang): string {
+  const { cup, tbsp: spoon, tsp } = WORDS[lang].units;
+  if (n >= 0.24) return `${fraction(n)} ${cup[isMany(n, lang) ? 1 : 0]}`;
   const tbsp = n * 16;
-  return tbsp >= 0.9 ? `${fraction(tbsp)} tbsp` : `${fraction(tbsp * 3)} tsp`;
+  return tbsp >= 0.9 ? `${fraction(tbsp)} ${spoon}` : `${fraction(tbsp * 3)} ${tsp}`;
 }
 
-export function amount({ qty, unit, cup }: Ingredient, scale: number, units: Units): string {
+export function amount({ qty, unit, cup }: Ingredient, scale: number, units: Units, lang: Lang): string {
   if (qty === undefined) return '';
+  const words = WORDS[lang].units;
   const n = qty * scale;
-  if (unit === 'pinch') return n > 1.5 ? `${Math.round(n)} pinches` : '1 pinch';
+  if (unit === 'pinch') return n > 1.5 ? `${Math.round(n)} ${words.pinch[1]}` : `1 ${words.pinch[0]}`;
   if (unit === 'g' || unit === 'ml') {
     if (units === 'metric') return `${metric(n)} ${unit}`;
-    if (unit === 'ml') return cups(n / 240);
-    return cup ? cups(n / cup) : `${fraction(n / 28.35)} oz`;
+    if (unit === 'ml') return cups(n / 240, lang);
+    return cup ? cups(n / cup, lang) : `${fraction(n / 28.35)} ${words.oz}`;
   }
   // Three teaspoons read better as a tablespoon once a recipe is scaled up.
-  if (unit === 'tsp' && n >= 3) return `${fraction(n / 3)} tbsp`;
-  return `${fraction(n)}${unit ? ` ${unit}` : ''}`;
+  if (unit === 'tsp' && n >= 3) return `${fraction(n / 3)} ${words.tbsp}`;
+  return `${fraction(n)}${unit ? ` ${words[unit as 'tsp' | 'tbsp']}` : ''}`;
 }
 
-export function label({ qty, unit, name }: Ingredient, scale: number): string {
+export function label({ qty, unit, name }: Ingredient, scale: number, lang: Lang): string {
   const [one, many = one] = name.split('|');
-  return !unit && qty !== undefined && qty * scale > 1 ? many : one;
+  return !unit && qty !== undefined && isMany(qty * scale, lang) ? many : one;
 }
 
-export function duration(min: number): string {
-  const h = Math.floor(min / 60), m = min % 60;
-  return [h && `${h} hr`, m && `${m} min`].filter(Boolean).join(' ');
+export function duration(min: number, lang: Lang): string {
+  const h = Math.floor(min / 60), m = min % 60, words = WORDS[lang].units;
+  return [h && `${h} ${words.hour}`, m && `${m} ${words.min}`].filter(Boolean).join(' ');
 }

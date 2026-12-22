@@ -1,45 +1,51 @@
 ---
-import { getCollection } from 'astro:content';
-import Base from '../../layouts/Base.astro';
-import Card from '../../components/Card.astro';
-import { TAGS } from '../../lib/tags';
-const recipes = (await getCollection('recipes')).sort((a, b) => a.data.order - b.data.order);
+import Base from '../../../layouts/Base.astro';
+import Card from '../../../components/Card.astro';
+import { TAGS } from '../../../lib/tags';
+import { WORDS, langPaths, toLang } from '../../../lib/i18n';
+import { getRecipes } from '../../../lib/recipes';
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const t = WORDS[lang];
+const recipes = await getRecipes(lang);
 ---
-<Base title="All pancake recipes | Flour, Eggs and Milk" description="Browse every pancake recipe: fluffy, thin, oven-baked, savoury, vegan and gluten-free.">
+<Base lang={lang} path="/recipes/" title={`${t.listTitle} | Flour, Eggs and Milk`} description={t.listDescription}>
   <section class="title"><div class="band">
-    <h1>Pancake recipes</h1>
+    <h1>{t.listHeading}</h1>
     <form id="find" role="search">
-      <label for="q">Search by name or ingredient</label>
-      <input id="q" type="search" placeholder="Try buckwheat or cherries" autocomplete="off" />
+      <label for="q">{t.search}</label>
+      <input id="q" type="search" placeholder={t.placeholder} autocomplete="off" />
       <fieldset class="pick">
-        <legend>Show</legend>
-        {['All', ...TAGS].map((t, i) => <label><input type="radio" name="tag" id={`tag-${t}`} value={i ? t : ''} checked={!i} /><span>{t}</span></label>)}
+        <legend>{t.show}</legend>
+        {(['', ...TAGS] as const).map((tag) => <label><input type="radio" name="tag" id={`tag-${tag || 'All'}`} value={tag} checked={!tag} /><span>{tag ? t.tags[tag] : t.any}</span></label>)}
       </fieldset>
     </form>
   </div></section>
   <section class="band">
-    <h2 id="count" class="count" aria-live="polite">{recipes.length} recipes</h2>
-    <ul class="cards">{recipes.map((r) => <Card recipe={r} />)}</ul>
+    <h2 id="count" class="count" aria-live="polite">{t.count(recipes.length)}</h2>
+    <ul class="cards">{recipes.map((r) => <Card recipe={r} lang={lang} />)}</ul>
     <div id="none" hidden>
-      <p>Nothing matches that. Try a different word, or start again.</p>
-      <button type="button" class="button" id="clear">Show all recipes</button>
+      <p>{t.none}</p>
+      <button type="button" class="button" id="clear">{t.clear}</button>
     </div>
   </section>
 </Base>
 <script>
+  import { WORDS, plain, toLang } from '../../../lib/i18n';
+  const t = WORDS[toLang(document.documentElement.lang)];
   const form = document.getElementById('find') as HTMLFormElement;
   const q = document.getElementById('q') as HTMLInputElement;
   const radios = [...form.querySelectorAll<HTMLInputElement>('input[name=tag]')];
   const cards = [...document.querySelectorAll<HTMLElement>('.card')];
   function filter(save = true) {
-    const tag = radios.find((r) => r.checked)?.value ?? '', words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const tag = radios.find((r) => r.checked)?.value ?? '', words = plain(q.value).split(/\s+/).filter(Boolean);
     let n = 0;
     for (const c of cards) {
       const show = (!tag || c.dataset.tags!.split(',').includes(tag)) && words.every((w) => c.dataset.words!.includes(w));
       c.hidden = !show;
       if (show) n++;
     }
-    document.getElementById('count')!.textContent = `${n} ${n === 1 ? 'recipe' : 'recipes'}`;
+    document.getElementById('count')!.textContent = t.count(n);
     document.getElementById('none')!.hidden = n > 0;
     if (!save) return;
     const p = new URLSearchParams();

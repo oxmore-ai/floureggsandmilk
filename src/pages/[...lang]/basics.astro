@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ratio from '../../components/Ratio.astro';
+import { BASICS } from '../../lib/basics';
+import { langPaths, toLang } from '../../lib/i18n';
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const b = BASICS[lang];
+---
+<Base lang={lang} path="/basics/" title={`${b.title} | Flour, Eggs and Milk`} description={b.description}>
+  <section class="title"><div class="band">
+    <h1>{b.title}</h1>
+    <p>{b.lead}</p>
+  </div></section>
+  <section class="band" aria-labelledby="habits">
+    <h2 id="habits">{b.habits}</h2>
+    <div class="grid two">{b.rules.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </section>
+  <Ratio lang={lang} />
+  <section class="band" aria-labelledby="wrong">
+    <h2 id="wrong">{b.wrong}</h2>
+    <dl class="fixes">{b.fixes.map(([t, d]) => <div><dt>{t}</dt><dd>{d}</dd></div>)}</dl>
+  </section>
+  <section class="sky" aria-labelledby="swaps"><div class="band">
+    <h2 id="swaps">{b.out}</h2>
+    <div class="grid">{b.swaps.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+  </div></section>
+</Base>

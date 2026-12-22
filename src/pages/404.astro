@@ -1,10 +1,26 @@
 ---
 import Base from '../layouts/Base.astro';
 import Picture from '../components/Picture.astro';
+import { WORDS } from '../lib/i18n';
+const t = WORDS.en;
 ---
 <Base title="Page not found | Flour, Eggs and Milk" description="This page could not be found.">
   <section class="lead butter"><div class="band">
-    <div><h1>This one stuck to the pan</h1><p>We can’t find that page. It may have moved, or the link may be wrong.</p><a class="button" href="/recipes/">Browse recipes</a></div>
+    <div><h1 id="lost">{t.lost}</h1><p id="lost-text">{t.lostText}</p><a class="button" id="lost-link" href="/recipes/">{t.browse}</a></div>
     <Picture art={{ kind: 'torn', toppings: [], batter: 'golden' }} />
   </div></section>
 </Base>
+<script>
+  // Hosts serve one 404 page for the whole site, so match its words to the address here
+  import { WORDS, isLang, url } from '../lib/i18n';
+  const lang = location.pathname.split('/')[1];
+  if (isLang(lang) && lang !== 'en') {
+    const t = WORDS[lang], $ = (id: string) => document.getElementById(id)!;
+    document.documentElement.lang = lang;
+    document.title = `${t.lostTitle} | Flour, Eggs and Milk`;
+    $('lost').textContent = t.lost;
+    $('lost-text').textContent = t.lostText;
+    $('lost-link').textContent = t.browse;
+    ($('lost-link') as HTMLAnchorElement).href = url(lang, '/recipes/');
+  }
+</script>
