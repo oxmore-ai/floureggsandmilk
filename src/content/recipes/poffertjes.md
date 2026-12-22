@@ -5,7 +5,7 @@ order: 8
 serves: 4
 makes: "about 40"
 prep: 15
-cook: 20
+cook: 15
 rest: 60
 tags: [Fluffy]
 color: tomato
@@ -31,9 +31,9 @@ steps:
     minutes: 60
   - do: "Scrape the batter into a squeezy bottle or jug. Heat a poffertjes pan, or a flat non-stick pan, over a medium heat and brush with butter."
   - do: "Pipe in small coins of batter and cook until the tops are almost dry."
-    minutes: 2
+    minutes: 1.5
   - do: "Flip each one with a skewer and cook until golden."
-    minutes: 1
+    minutes: 0.75
   - do: "Pile onto a plate with a knob of butter and far too much icing sugar."
 ---
 

@@ -50,6 +50,6 @@ export function label({ qty, unit, name }: Ingredient, scale: number, lang: Lang
 }
 
 export function duration(min: number, lang: Lang): string {
-  const h = Math.floor(min / 60), m = min % 60, words = WORDS[lang].units;
-  return [h && `${h} ${words.hour}`, m && `${m} ${words.min}`].filter(Boolean).join(' ');
+  const h = Math.floor(min / 60), m = Math.floor(min % 60), s = Math.round((min % 1) * 60), words = WORDS[lang].units;
+  return [h && `${h} ${words.hour}`, m && `${m} ${words.min}`, s && `${s} ${words.sec}`].filter(Boolean).join(' ');
 }

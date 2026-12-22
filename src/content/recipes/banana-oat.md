@@ -5,7 +5,7 @@ order: 9
 serves: 2
 makes: "8 small pancakes"
 prep: 5
-cook: 12
+cook: 9
 rest: 5
 tags: [Fluffy, Gluten-free]
 color: mint
@@ -32,9 +32,9 @@ steps:
   - do: "Leave the batter to thicken."
     minutes: 5
   - do: "Heat a little oil in a non-stick pan over a medium-low heat. Add heaped tablespoons of batter and cook until the edges are set."
-    minutes: 2
+    minutes: 1.5
   - do: "Flip carefully, as they are softer than wheat pancakes, and cook until golden."
-    minutes: 2
+    minutes: 1.5
 ---
 
 If you do not need these to be gluten-free, any rolled oats will do. Some people with coeliac disease react to oats as well as wheat.

@@ -16,7 +16,7 @@ steps:
   - "Deja reposar la masa para que las crepes queden tiernas."
   - "Calienta una sartén de 20 cm a fuego medio-alto y úntala con un poco de la mantequilla restante. Vierte la masa justa para cubrir el fondo mientras giras la sartén."
   - "Cocina hasta que se levanten los bordes y la base tenga motas doradas."
-  - "Dale la vuelta y cocina 30 segundos más. Espolvorea azúcar, exprime limón por encima, dobla en cuartos y cómetela enseguida."
+  - "Dale la vuelta y cocina 20 segundos más. Espolvorea azúcar, exprime limón por encima, dobla en cuartos y cómetela enseguida."
 ---
 
 La primera crepe sirve para probar el fuego. Si sale pálida, súbelo; si la masa cuaja antes de que puedas extenderla, bájalo.
