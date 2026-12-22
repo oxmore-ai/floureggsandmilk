@@ -23,7 +23,9 @@ The build stops with a clear message if a field is missing or misspelt.
 
 ## Publish
 
-Any static host works (Netlify, Vercel, Cloudflare Pages): build command `npm run build`, output folder `dist`.
+On Cloudflare Workers, connect the repository and use build command `npm run build` and deploy command
+`npx wrangler deploy`. `wrangler.jsonc` does the rest.
+Any other static host works too: build command `npm run build`, output folder `dist`.
 Set the environment variable `SITE_URL` to your full address, such as `https://example.com`, to turn on
 canonical links, share images and the image in recipe search data.
 The site expects to live at the root of a domain, not in a subfolder.
