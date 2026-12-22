@@ -5,7 +5,7 @@ order: 2
 serves: 4
 makes: "8 to 10 pancakes"
 prep: 5
-cook: 15
+cook: 20
 rest: 30
 tags: [Thin]
 color: butter
@@ -29,8 +29,8 @@ steps:
     minutes: 30
   - do: "Heat a 20 cm (8 inch) frying pan over a medium-high heat and brush with some of the remaining butter. Pour in just enough batter to coat the base, swirling as you go."
   - do: "Cook until the edges lift and the underside is freckled brown."
-    minutes: 0.75
-  - do: "Flip and cook for 20 seconds more. Scatter with sugar, squeeze over lemon, fold into quarters and eat straight away."
+    minutes: 1
+  - do: "Flip and cook for 30 seconds more. Scatter with sugar, squeeze over lemon, fold into quarters and eat straight away."
 ---
 
 The first pancake is a test of the heat, not of you. If it is pale, turn the pan up; if the batter sets before you can swirl it, turn it down.

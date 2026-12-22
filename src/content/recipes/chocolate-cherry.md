@@ -5,7 +5,7 @@ order: 12
 serves: 4
 makes: "12 pancakes"
 prep: 10
-cook: 15
+cook: 20
 tags: [Fluffy]
 color: butter
 art:
@@ -29,14 +29,14 @@ ingredients:
       - { qty: 1, unit: tbsp, name: "caster (superfine) sugar" }
 steps:
   - do: "Put the cherries and their sugar in a small pan and simmer until syrupy. Set aside."
-    minutes: 6
+    minutes: 8
   - do: "Sift the flour, cocoa, remaining sugar, baking powder and salt into a bowl."
   - do: "Beat the eggs, milk and melted butter together, then fold into the dry mix with the chocolate chips."
   - do: "Heat a lightly buttered pan over a medium-low heat and spoon in the batter."
   - do: "Cook until the bubbles on top stay open. You cannot judge these by colour, so go by the bubbles."
-    minutes: 1.5
+    minutes: 2
   - do: "Flip and cook until springy, then serve with the warm cherries."
-    minutes: 1.5
+    minutes: 2
 ---
 
 Keep the heat lower than usual. Cocoa scorches before the pancakes look done.

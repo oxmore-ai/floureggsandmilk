@@ -7,7 +7,7 @@ type Tag = (typeof TAGS)[number];
 type Pair = [one: string, many: string];
 
 export interface Words {
-  units: { tsp: string; tbsp: string; oz: string; cup: Pair; pinch: Pair; hour: string; min: string; sec: string };
+  units: { tsp: string; tbsp: string; oz: string; cup: Pair; pinch: Pair; hour: string; min: string };
   skip: string; mainNav: string; footerNav: string; language: string; recipes: string; basics: string; strap: string;
   tags: Record<Tag, string>;
   homeTitle: string; homeDescription: string; heading: string; flour: string; eggs: string; milk: string; heroAlt: string;
@@ -26,7 +26,7 @@ export interface Words {
 }
 
 const en: Words = {
-  units: { tsp: 'tsp', tbsp: 'tbsp', oz: 'oz', cup: ['cup', 'cups'], pinch: ['pinch', 'pinches'], hour: 'hr', min: 'min', sec: 'sec' },
+  units: { tsp: 'tsp', tbsp: 'tbsp', oz: 'oz', cup: ['cup', 'cups'], pinch: ['pinch', 'pinches'], hour: 'hr', min: 'min' },
   skip: 'Skip to content', mainNav: 'Main', footerNav: 'Footer', language: 'Language', recipes: 'Recipes', basics: 'Batter basics',
   strap: 'Pancake recipes, thick, thin and everything in between.',
   tags: { Fluffy: 'Fluffy', Thin: 'Thin', Oven: 'Oven', Savoury: 'Savoury', Vegan: 'Vegan', 'Gluten-free': 'Gluten-free' },
@@ -56,7 +56,7 @@ const en: Words = {
 };
 
 const fr: Words = {
-  units: { tsp: 'c. à c.', tbsp: 'c. à s.', oz: 'oz', cup: ['tasse', 'tasses'], pinch: ['pincée', 'pincées'], hour: 'h', min: 'min', sec: 's' },
+  units: { tsp: 'c. à c.', tbsp: 'c. à s.', oz: 'oz', cup: ['tasse', 'tasses'], pinch: ['pincée', 'pincées'], hour: 'h', min: 'min' },
   skip: 'Aller au contenu', mainNav: 'Navigation principale', footerNav: 'Pied de page', language: 'Langue', recipes: 'Recettes', basics: 'Réussir sa pâte',
   strap: 'Des recettes de pancakes et de crêpes, des plus épais aux plus fines.',
   tags: { Fluffy: 'Moelleux', Thin: 'Fin', Oven: 'Au four', Savoury: 'Salé', Vegan: 'Végan', 'Gluten-free': 'Sans gluten' },
@@ -86,7 +86,7 @@ const fr: Words = {
 };
 
 const de: Words = {
-  units: { tsp: 'TL', tbsp: 'EL', oz: 'oz', cup: ['Cup', 'Cups'], pinch: ['Prise', 'Prisen'], hour: 'Std.', min: 'Min.', sec: 'Sek.' },
+  units: { tsp: 'TL', tbsp: 'EL', oz: 'oz', cup: ['Cup', 'Cups'], pinch: ['Prise', 'Prisen'], hour: 'Std.', min: 'Min.' },
   skip: 'Zum Inhalt springen', mainNav: 'Hauptmenü', footerNav: 'Fußzeile', language: 'Sprache', recipes: 'Rezepte', basics: 'Teig-Tipps',
   strap: 'Pfannkuchenrezepte: dick, dünn und alles dazwischen.',
   tags: { Fluffy: 'Fluffig', Thin: 'Dünn', Oven: 'Aus dem Ofen', Savoury: 'Herzhaft', Vegan: 'Vegan', 'Gluten-free': 'Glutenfrei' },
@@ -116,7 +116,7 @@ const de: Words = {
 };
 
 const es: Words = {
-  units: { tsp: 'cdta.', tbsp: 'cda.', oz: 'oz', cup: ['taza', 'tazas'], pinch: ['pizca', 'pizcas'], hour: 'h', min: 'min', sec: 's' },
+  units: { tsp: 'cdta.', tbsp: 'cda.', oz: 'oz', cup: ['taza', 'tazas'], pinch: ['pizca', 'pizcas'], hour: 'h', min: 'min' },
   skip: 'Ir al contenido', mainNav: 'Menú principal', footerNav: 'Pie de página', language: 'Idioma', recipes: 'Recetas', basics: 'Trucos de masa',
   strap: 'Recetas de tortitas y crepes, gruesas, finas y todo lo que hay en medio.',
   tags: { Fluffy: 'Esponjosas', Thin: 'Finas', Oven: 'Al horno', Savoury: 'Saladas', Vegan: 'Veganas', 'Gluten-free': 'Sin gluten' },

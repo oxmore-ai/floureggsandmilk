@@ -5,7 +5,7 @@ order: 5
 serves: 4
 makes: "1 large pancake"
 prep: 5
-cook: 15
+cook: 20
 rest: 10
 tags: [Oven]
 color: tomato
@@ -30,7 +30,7 @@ steps:
     minutes: 10
   - do: "Take the skillet out with a thick glove, add the butter and swirl until it foams and coats the sides."
   - do: "Pour the batter into the middle and return to the oven at once. Bake, without opening the door, until puffed and deep golden."
-    minutes: 13.5
+    minutes: 18
   - do: "Dust with icing sugar, pile on the fruit and bring it to the table in the pan. The handle stays very hot."
 ---
 

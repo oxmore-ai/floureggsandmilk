@@ -5,7 +5,7 @@ order: 1
 serves: 4
 makes: "12 pancakes"
 prep: 10
-cook: 15
+cook: 20
 tags: [Fluffy]
 color: sky
 art:
@@ -32,9 +32,9 @@ steps:
     minutes: 5
   - do: "Set a heavy frying pan over a medium-low heat and wipe it with a little butter. Drop in small ladlefuls of batter, spaced well apart."
   - do: "Cook until bubbles on top burst and stay open and the edges look dry."
-    minutes: 1.5
+    minutes: 2
   - do: "Flip once and cook until golden and springy. Keep warm in a low oven while you cook the rest, then stack and serve."
-    minutes: 0.75
+    minutes: 1
 ---
 
 No buttermilk? Stir 1 tablespoon of lemon juice into every 240 ml (1 cup) of whole milk and leave it for 5 minutes. It will be a little thinner, so hold back a splash.

@@ -5,7 +5,7 @@ order: 4
 serves: 2
 makes: "4 pancakes"
 prep: 15
-cook: 9
+cook: 12
 tags: [Fluffy]
 color: berry
 art:
@@ -29,9 +29,9 @@ steps:
   - do: "Fold a third of the whites into the yolk mix to loosen it, then fold in the rest gently, keeping as much air as you can."
   - do: "Warm a lidded non-stick pan over the lowest heat and wipe with oil. Pile the mix into tall mounds, using about two thirds of it, then top each mound with the remainder."
   - do: "Add a tablespoon of water to the empty part of the pan, cover and cook until the tops no longer feel wet."
-    minutes: 4.5
+    minutes: 6
   - do: "Turn very gently with a wide spatula, add another splash of water, cover and cook until set in the middle and springy at the sides."
-    minutes: 3.75
+    minutes: 5
   - do: "Serve at once, dusted with icing sugar. They sink as they cool."
 ---
 

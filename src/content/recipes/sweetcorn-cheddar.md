@@ -5,7 +5,7 @@ order: 11
 serves: 4
 makes: "12 small pancakes"
 prep: 10
-cook: 15
+cook: 20
 tags: [Fluffy, Savoury]
 color: sky
 art:
@@ -30,9 +30,9 @@ steps:
   - do: "Fold in the sweetcorn, cheddar and spring onions."
   - do: "Heat a film of oil in a frying pan over a medium heat. Add heaped tablespoons of batter and flatten slightly."
   - do: "Cook until deep golden underneath."
-    minutes: 2.25
+    minutes: 3
   - do: "Flip and cook the other side, then drain briefly on kitchen paper. Watch for the odd popping kernel."
-    minutes: 1.5
+    minutes: 2
 ---
 
 Pat the corn dry before it goes in. Wet corn thins the batter and stops the edges crisping.

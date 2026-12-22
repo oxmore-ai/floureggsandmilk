@@ -16,7 +16,7 @@ steps:
   - "Den Teig ruhen lassen, damit die Pfannkuchen zart werden."
   - "Eine Pfanne (20 cm) bei mittlerer bis hoher Hitze erwärmen und mit etwas von der restlichen Butter bestreichen. Nur so viel Teig hineingießen, dass der Boden bedeckt ist, und die Pfanne dabei schwenken."
   - "Backen, bis sich der Rand löst und die Unterseite braun gesprenkelt ist."
-  - "Wenden und noch 20 Sekunden backen. Mit Zucker bestreuen, Zitrone darüberpressen, zu Vierteln falten und sofort essen."
+  - "Wenden und noch 30 Sekunden backen. Mit Zucker bestreuen, Zitrone darüberpressen, zu Vierteln falten und sofort essen."
 ---
 
 Der erste Pfannkuchen testet nur die Hitze. Ist er blass, die Temperatur erhöhen. Stockt der Teig, bevor du ihn verteilen kannst, die Temperatur senken.

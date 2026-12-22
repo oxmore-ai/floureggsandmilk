@@ -16,7 +16,7 @@ steps:
   - "Laissez reposer la pâte pour des crêpes bien tendres."
   - "Chauffez une poêle de 20 cm sur feu moyen-vif et badigeonnez-la d’un peu du beurre restant. Versez juste assez de pâte pour napper le fond en faisant tourner la poêle."
   - "Faites cuire jusqu’à ce que les bords se décollent et que le dessous soit tacheté de brun."
-  - "Retournez et cuisez encore 20 secondes. Saupoudrez de sucre, pressez du citron, pliez en quatre et dégustez aussitôt."
+  - "Retournez et cuisez encore 30 secondes. Saupoudrez de sucre, pressez du citron, pliez en quatre et dégustez aussitôt."
 ---
 
 La première crêpe sert à tester la chaleur. Si elle est pâle, montez le feu ; si la pâte prend avant que vous ayez pu l’étaler, baissez-le.

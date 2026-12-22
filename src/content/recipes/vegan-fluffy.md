@@ -5,7 +5,7 @@ order: 10
 serves: 4
 makes: "10 pancakes"
 prep: 10
-cook: 15
+cook: 20
 tags: [Fluffy, Vegan]
 color: berry
 art:
@@ -30,9 +30,9 @@ steps:
   - do: "Stir the oil into the soy milk, pour into the dry mix and fold until just combined. Leave the lumps alone."
   - do: "Heat a lightly oiled pan over a medium-low heat and add small ladlefuls of batter."
   - do: "Cook until bubbles open on top and the edges look dry."
-    minutes: 2.25
+    minutes: 3
   - do: "Flip once and cook until golden and springy."
-    minutes: 1.5
+    minutes: 2
 ---
 
 Soy milk has enough protein to thicken properly with vinegar. Oat milk works too, but the pancakes will be a little flatter.

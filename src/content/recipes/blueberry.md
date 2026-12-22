@@ -5,7 +5,7 @@ order: 3
 serves: 4
 makes: "10 pancakes"
 prep: 10
-cook: 15
+cook: 20
 tags: [Fluffy]
 color: pink
 art:
@@ -29,9 +29,9 @@ steps:
   - do: "Beat the egg with the milk and melted butter, pour into the dry mix and fold until just combined."
   - do: "Heat a lightly buttered frying pan over a medium-low heat. Spoon in the batter and press a few blueberries into each pancake."
   - do: "Cook until the bubbles on top stay open and the edges are set."
-    minutes: 2.25
+    minutes: 3
   - do: "Flip gently and cook the berry side. Wipe the pan between batches, as leaked juice burns quickly."
-    minutes: 1.5
+    minutes: 2
 ---
 
 Frozen berries work well. Use them straight from the freezer and give each pancake an extra minute.

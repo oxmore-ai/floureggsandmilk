@@ -5,7 +5,7 @@ order: 7
 serves: 4
 makes: "1 large pan"
 prep: 15
-cook: 11
+cook: 15
 tags: [Fluffy]
 color: sky
 art:
@@ -28,11 +28,11 @@ steps:
   - do: "Whisk the egg whites with two thirds of the sugar to soft peaks, then fold into the batter."
   - do: "Melt half the butter in a large, lidded frying pan over a medium heat. Pour in the batter and scatter with the raisins."
   - do: "Cover and cook until the base is golden and the top is nearly set."
-    minutes: 4.5
+    minutes: 6
   - do: "Cut into quarters, turn each piece and cook the other side."
-    minutes: 2.25
+    minutes: 3
   - do: "Tear into bite-sized pieces with two forks. Add the remaining butter and sugar and toss until glossy and caramelised at the edges."
-    minutes: 2.25
+    minutes: 3
   - do: "Dust heavily with icing sugar and serve with the compote."
 ---
 

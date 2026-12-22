@@ -5,7 +5,7 @@ order: 6
 serves: 4
 makes: "4 galettes"
 prep: 15
-cook: 15
+cook: 20
 rest: 60
 tags: [Thin, Savoury, Gluten-free]
 color: mint
@@ -32,10 +32,10 @@ steps:
     minutes: 60
   - do: "Heat a wide 28 cm (11 inch) pan over a medium-high heat and melt a little butter in it. Stir the batter, then pour in a quarter and swirl thinly."
   - do: "Cook until the surface is set and the edges crisp."
-    minutes: 1.5
+    minutes: 2
   - do: "Scatter with cheese, tear over the ham and crack an egg into the middle. Spread the white a little so it cooks evenly."
   - do: "Fold in the four sides to make a square with the yolk showing. Cover and cook until the white is fully set."
-    minutes: 2.25
+    minutes: 3
 ---
 
 Buckwheat contains no gluten, but it is often milled alongside wheat. Check for a gluten-free label on the flour, and on the ham.
