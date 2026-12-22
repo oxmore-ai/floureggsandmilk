@@ -1,1 +1,1 @@
-export const TAGS = ['Fluffy', 'Thin', 'Oven', 'Savoury', 'Vegan', 'Gluten-free'] as const;
+export const TAGS = ['Fluffy', 'Thin', 'Oven', 'Savoury', 'Vegan', 'Gluten-free', 'Dog-friendly'] as const;

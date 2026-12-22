@@ -18,7 +18,7 @@ export interface Words {
   listTitle: string; listDescription: string; listHeading: string; search: string; placeholder: string; show: string; any: string;
   count: (n: number) => string; none: string; clear: string;
   prep: string; rest: string; cook: string; total: string; picture: (t: string) => string;
-  ingredients: string; servings: string; fewer: string; more: string; serves: (n: number) => string; unitsLabel: string;
+  ingredients: string; servings: string; fewer: string; more: string; serves: (n: number) => string; batches: (n: number) => string; unitsLabel: string;
   metric: string; us: string; makes: (s: string) => string; method: string; awake: string; print: string;
   timer: (d: string) => string; left: (t: string) => string; done: string; finished: (d: string) => string;
   tip: string; next: string; untranslated: string; category: string;
@@ -29,7 +29,7 @@ const en: Words = {
   units: { tsp: 'tsp', tbsp: 'tbsp', oz: 'oz', cup: ['cup', 'cups'], pinch: ['pinch', 'pinches'], hour: 'hr', min: 'min' },
   skip: 'Skip to content', mainNav: 'Main', footerNav: 'Footer', language: 'Language', recipes: 'Recipes', basics: 'Batter basics',
   strap: 'Pancake recipes, thick, thin and everything in between.',
-  tags: { Fluffy: 'Fluffy', Thin: 'Thin', Oven: 'Oven', Savoury: 'Savoury', Vegan: 'Vegan', 'Gluten-free': 'Gluten-free' },
+  tags: { Fluffy: 'Fluffy', Thin: 'Thin', Oven: 'Oven', Savoury: 'Savoury', Vegan: 'Vegan', 'Gluten-free': 'Gluten-free', 'Dog-friendly': 'Dog-friendly' },
   homeTitle: 'Pancake recipes', homeDescription: 'Pancake recipes from fluffy buttermilk stacks to thin crêpes and Dutch babies, with amounts that scale to your table.',
   heading: 'Flour, eggs and milk', flour: 'Flour', eggs: 'Eggs', milk: 'Milk',
   heroAlt: 'A tall stack of pancakes with butter and syrup, between a sack of flour, some eggs and a bottle of milk',
@@ -48,7 +48,7 @@ const en: Words = {
   listHeading: 'Pancake recipes', search: 'Search by name or ingredient', placeholder: 'Try buckwheat or cherries', show: 'Show', any: 'All',
   count: (n) => `${n} ${n === 1 ? 'recipe' : 'recipes'}`, none: 'Nothing matches that. Try a different word, or start again.', clear: 'Show all recipes',
   prep: 'Prep', rest: 'Rest', cook: 'Cook', total: 'Total', picture: (t) => `Illustration of ${t}`,
-  ingredients: 'Ingredients', servings: 'Servings', fewer: 'Fewer servings', more: 'More servings', serves: (n) => `Serves ${n}`, unitsLabel: 'Units',
+  ingredients: 'Ingredients', servings: 'Servings', fewer: 'Fewer servings', more: 'More servings', serves: (n) => `Serves ${n}`, batches: (n) => `${n} ${n === 1 ? 'batch' : 'batches'}`, unitsLabel: 'Units',
   metric: 'Metric', us: 'US cups', makes: (s) => `Makes ${s}`, method: 'Method', awake: 'Keep screen on', print: 'Print',
   timer: (d) => `Start ${d} timer`, left: (t) => `${t} left. Stop`, done: 'Time’s up. Start again', finished: (d) => `Your ${d} timer has finished.`,
   tip: 'Worth knowing', next: 'Make these next', untranslated: '', category: 'Pancakes',
@@ -59,7 +59,7 @@ const fr: Words = {
   units: { tsp: 'c. à c.', tbsp: 'c. à s.', oz: 'oz', cup: ['tasse', 'tasses'], pinch: ['pincée', 'pincées'], hour: 'h', min: 'min' },
   skip: 'Aller au contenu', mainNav: 'Navigation principale', footerNav: 'Pied de page', language: 'Langue', recipes: 'Recettes', basics: 'Réussir sa pâte',
   strap: 'Des recettes de pancakes et de crêpes, des plus épais aux plus fines.',
-  tags: { Fluffy: 'Moelleux', Thin: 'Fin', Oven: 'Au four', Savoury: 'Salé', Vegan: 'Végan', 'Gluten-free': 'Sans gluten' },
+  tags: { Fluffy: 'Moelleux', Thin: 'Fin', Oven: 'Au four', Savoury: 'Salé', Vegan: 'Végan', 'Gluten-free': 'Sans gluten', 'Dog-friendly': 'Pour chiens' },
   homeTitle: 'Recettes de pancakes et de crêpes', homeDescription: 'Des recettes de pancakes et de crêpes, du pancake moelleux au babeurre au Dutch baby, avec des quantités adaptées à votre tablée.',
   heading: 'Farine, œufs et lait', flour: 'Farine', eggs: 'Œufs', milk: 'Lait',
   heroAlt: 'Une haute pile de pancakes au beurre et au sirop, entre un sac de farine, des œufs et une bouteille de lait',
@@ -78,7 +78,7 @@ const fr: Words = {
   listHeading: 'Pancakes et crêpes', search: 'Chercher par nom ou par ingrédient', placeholder: 'Par exemple sarrasin ou cerises', show: 'Afficher', any: 'Tout',
   count: (n) => `${n} ${n < 2 ? 'recette' : 'recettes'}`, none: 'Aucun résultat. Essayez un autre mot ou repartez de zéro.', clear: 'Voir toutes les recettes',
   prep: 'Préparation', rest: 'Repos', cook: 'Cuisson', total: 'Total', picture: (t) => `Illustration : ${t}`,
-  ingredients: 'Ingrédients', servings: 'Portions', fewer: 'Moins de portions', more: 'Plus de portions', serves: (n) => `${n} pers.`, unitsLabel: 'Unités',
+  ingredients: 'Ingrédients', servings: 'Portions', fewer: 'Moins de portions', more: 'Plus de portions', serves: (n) => `${n} pers.`, batches: (n) => `${n} ${n < 2 ? 'fournée' : 'fournées'}`, unitsLabel: 'Unités',
   metric: 'Métrique', us: 'Tasses US', makes: (s) => `Quantité : ${s}`, method: 'Préparation', awake: 'Garder l’écran allumé', print: 'Imprimer',
   timer: (d) => `Lancer le minuteur (${d})`, left: (t) => `Encore ${t}. Arrêter`, done: 'C’est prêt. Relancer', finished: (d) => `Le minuteur de ${d} est terminé.`,
   tip: 'Bon à savoir', next: 'À essayer ensuite', untranslated: 'Cette recette n’est pas encore traduite. La voici en anglais.', category: 'Pancakes et crêpes',
@@ -89,7 +89,7 @@ const de: Words = {
   units: { tsp: 'TL', tbsp: 'EL', oz: 'oz', cup: ['Cup', 'Cups'], pinch: ['Prise', 'Prisen'], hour: 'Std.', min: 'Min.' },
   skip: 'Zum Inhalt springen', mainNav: 'Hauptmenü', footerNav: 'Fußzeile', language: 'Sprache', recipes: 'Rezepte', basics: 'Teig-Tipps',
   strap: 'Pfannkuchenrezepte: dick, dünn und alles dazwischen.',
-  tags: { Fluffy: 'Fluffig', Thin: 'Dünn', Oven: 'Aus dem Ofen', Savoury: 'Herzhaft', Vegan: 'Vegan', 'Gluten-free': 'Glutenfrei' },
+  tags: { Fluffy: 'Fluffig', Thin: 'Dünn', Oven: 'Aus dem Ofen', Savoury: 'Herzhaft', Vegan: 'Vegan', 'Gluten-free': 'Glutenfrei', 'Dog-friendly': 'Für Hunde' },
   homeTitle: 'Pfannkuchenrezepte', homeDescription: 'Pfannkuchenrezepte von fluffigen Buttermilch-Pancakes bis zu dünnen Crêpes und Dutch Baby, mit Mengen passend für deinen Tisch.',
   heading: 'Mehl, Eier und Milch', flour: 'Mehl', eggs: 'Eier', milk: 'Milch',
   heroAlt: 'Ein hoher Stapel Pancakes mit Butter und Sirup zwischen einem Sack Mehl, Eiern und einer Flasche Milch',
@@ -108,7 +108,7 @@ const de: Words = {
   listHeading: 'Pfannkuchen-Rezepte', search: 'Nach Name oder Zutat suchen', placeholder: 'Zum Beispiel Buchweizen', show: 'Anzeigen', any: 'Alle',
   count: (n) => `${n} ${n === 1 ? 'Rezept' : 'Rezepte'}`, none: 'Dazu gibt es nichts. Versuch ein anderes Wort oder fang neu an.', clear: 'Alle Rezepte zeigen',
   prep: 'Vorbereitung', rest: 'Ruhezeit', cook: 'Kochzeit', total: 'Gesamt', picture: (t) => `Illustration: ${t}`,
-  ingredients: 'Zutaten', servings: 'Portionen', fewer: 'Weniger Portionen', more: 'Mehr Portionen', serves: (n) => `${n} Pers.`, unitsLabel: 'Einheiten',
+  ingredients: 'Zutaten', servings: 'Portionen', fewer: 'Weniger Portionen', more: 'Mehr Portionen', serves: (n) => `${n} Pers.`, batches: (n) => `${n} ${n === 1 ? 'Teigmenge' : 'Teigmengen'}`, unitsLabel: 'Einheiten',
   metric: 'Metrisch', us: 'US-Cups', makes: (s) => `Ergibt ${s}`, method: 'Zubereitung', awake: 'Bildschirm anlassen', print: 'Drucken',
   timer: (d) => `Timer starten (${d})`, left: (t) => `Noch ${t}. Stopp`, done: 'Fertig. Neu starten', finished: (d) => `Der Timer (${d}) ist abgelaufen.`,
   tip: 'Gut zu wissen', next: 'Als Nächstes ausprobieren', untranslated: 'Dieses Rezept ist noch nicht übersetzt. Hier ist es auf Englisch.', category: 'Pfannkuchen',
@@ -119,7 +119,7 @@ const es: Words = {
   units: { tsp: 'cdta.', tbsp: 'cda.', oz: 'oz', cup: ['taza', 'tazas'], pinch: ['pizca', 'pizcas'], hour: 'h', min: 'min' },
   skip: 'Ir al contenido', mainNav: 'Menú principal', footerNav: 'Pie de página', language: 'Idioma', recipes: 'Recetas', basics: 'Trucos de masa',
   strap: 'Recetas de tortitas y crepes, gruesas, finas y todo lo que hay en medio.',
-  tags: { Fluffy: 'Esponjosas', Thin: 'Finas', Oven: 'Al horno', Savoury: 'Saladas', Vegan: 'Veganas', 'Gluten-free': 'Sin gluten' },
+  tags: { Fluffy: 'Esponjosas', Thin: 'Finas', Oven: 'Al horno', Savoury: 'Saladas', Vegan: 'Veganas', 'Gluten-free': 'Sin gluten', 'Dog-friendly': 'Para perros' },
   homeTitle: 'Recetas de tortitas y crepes', homeDescription: 'Recetas de tortitas y crepes, desde las esponjosas de suero de leche hasta el Dutch baby, con cantidades a la medida de tu mesa.',
   heading: 'Harina, huevos y leche', flour: 'Harina', eggs: 'Huevos', milk: 'Leche',
   heroAlt: 'Una torre de tortitas con mantequilla y sirope, entre un saco de harina, unos huevos y una botella de leche',
@@ -138,7 +138,7 @@ const es: Words = {
   listHeading: 'Tortitas y crepes', search: 'Buscar por nombre o ingrediente', placeholder: 'Por ejemplo, sarraceno', show: 'Mostrar', any: 'Todas',
   count: (n) => `${n} ${n === 1 ? 'receta' : 'recetas'}`, none: 'No hay resultados. Prueba con otra palabra o empieza de nuevo.', clear: 'Ver todas las recetas',
   prep: 'Preparación', rest: 'Reposo', cook: 'Cocción', total: 'Total', picture: (t) => `Ilustración: ${t}`,
-  ingredients: 'Ingredientes', servings: 'Raciones', fewer: 'Menos raciones', more: 'Más raciones', serves: (n) => `${n} pers.`, unitsLabel: 'Unidades',
+  ingredients: 'Ingredientes', servings: 'Raciones', fewer: 'Menos raciones', more: 'Más raciones', serves: (n) => `${n} pers.`, batches: (n) => `${n} ${n === 1 ? 'tanda' : 'tandas'}`, unitsLabel: 'Unidades',
   metric: 'Métrico', us: 'Tazas US', makes: (s) => `Cantidad: ${s}`, method: 'Elaboración', awake: 'Mantener pantalla encendida', print: 'Imprimir',
   timer: (d) => `Iniciar temporizador (${d})`, left: (t) => `Quedan ${t}. Parar`, done: 'Listo. Volver a empezar', finished: (d) => `El temporizador de ${d} ha terminado.`,
   tip: 'Conviene saber', next: 'Prueba después', untranslated: 'Esta receta aún no está traducida. Aquí la tienes en inglés.', category: 'Tortitas y crepes',

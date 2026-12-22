@@ -21,6 +21,8 @@ const recipes = defineCollection({
     description: z.string(),
     order: z.number(),
     serves: z.number().int().positive(),
+    /** Set to batches when servings for people make no sense. */
+    servesUnit: z.enum(['people', 'batches']).default('people'),
     makes: z.string(),
     prep: z.number(),
     cook: z.number(),
@@ -28,7 +30,7 @@ const recipes = defineCollection({
     tags: z.array(z.enum(TAGS)),
     color: z.enum(['butter', 'sky', 'pink', 'mint', 'berry', 'tomato']),
     art: z.object({
-      kind: z.enum(['stack', 'folded', 'souffle', 'skillet', 'galette', 'torn', 'bites']),
+      kind: z.enum(['stack', 'folded', 'souffle', 'skillet', 'galette', 'torn', 'bites', 'bowl']),
       toppings: z.array(z.enum(['syrup', 'butter', 'blueberries', 'cherries', 'banana', 'lemon', 'corn', 'strawberries'])).default([]),
       batter: z.enum(['golden', 'chocolate', 'oat']).default('golden'),
     }),

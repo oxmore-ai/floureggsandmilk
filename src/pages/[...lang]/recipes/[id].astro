@@ -30,7 +30,7 @@ const jsonLd = {
   '@context': 'https://schema.org', '@type': 'Recipe', name: r.title, inLanguage: recipe.translated ? lang : 'en', description: r.description,
   image: Astro.site ? [new URL(image, Astro.site).href] : undefined,
   prepTime: `PT${r.prep}M`, cookTime: `PT${r.cook}M`, totalTime: `PT${total}M`,
-  recipeYield: [String(r.serves), r.makes], recipeCategory: t.category, keywords: r.tags.map((x) => t.tags[x]).join(', '),
+  recipeYield: r.servesUnit === 'people' ? [String(r.serves), r.makes] : r.makes, recipeCategory: t.category, keywords: r.tags.map((x) => t.tags[x]).join(', '),
   recipeIngredient: r.ingredients.flatMap((g) => g.items.map((i) => `${amount(i, 1, 'metric', lang)} ${label(i, 1, lang)}`.trim())),
   recipeInstructions: r.steps.map((s) => ({ '@type': 'HowToStep', text: s.do })),
 };
@@ -51,12 +51,12 @@ const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, t
     </div></header>
     {!recipe.translated && <p class="band notice">{t.untranslated}</p>}
     <div class="band cook" lang={recipe.translated ? undefined : 'en'}>
-      <section class="ingredients" aria-labelledby="ing" data-serves={r.serves}>
+      <section class="ingredients" aria-labelledby="ing" data-serves={r.serves} data-unit={r.servesUnit}>
         <h2 id="ing">{t.ingredients}</h2>
         <div class="controls">
           <div class="stepper" role="group" aria-label={t.servings}>
             <button type="button" id="less" aria-label={t.fewer}>−</button>
-            <output id="serves">{t.serves(r.serves)}</output>
+            <output id="serves">{r.servesUnit === 'people' ? t.serves(r.serves) : t.batches(r.serves)}</output>
             <button type="button" id="plus" aria-label={t.more}>+</button>
           </div>
           <fieldset class="pick">
@@ -113,7 +113,8 @@ const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, t
   const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
   // Servings and units
-  const base = Number(document.querySelector<HTMLElement>('.ingredients')!.dataset.serves);
+  const box = document.querySelector<HTMLElement>('.ingredients')!;
+  const base = Number(box.dataset.serves), count = box.dataset.unit === 'batches' ? t.batches : t.serves;
   const less = $<HTMLButtonElement>('less'), plus = $<HTMLButtonElement>('plus');
   let serves = base;
   let units: Units = 'metric';
@@ -121,7 +122,7 @@ const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, t
   $<HTMLInputElement>(`units-${units}`).checked = true;
   function draw() {
     const scale = serves / base;
-    $('serves').textContent = t.serves(serves);
+    $('serves').textContent = count(serves);
     $('makes').hidden = scale !== 1;
     less.disabled = serves <= 1; plus.disabled = serves >= 16;
     document.querySelectorAll<HTMLElement>('[data-item]').forEach((span) => {

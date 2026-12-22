@@ -17,7 +17,7 @@ The build stops with a clear message if a field is missing or misspelt.
 
 - `ingredients`: amounts are metric. Add `cup` (grams in one US cup) so the US toggle can show cups.
 - `steps`: add `minutes` to give a step a timer. Keep amounts out of the text, because they don't scale.
-- `art`: picks the illustration. `kind` is `stack`, `folded`, `souffle`, `skillet`, `galette`, `torn` or `bites`;
+- `art`: picks the illustration. `kind` is `stack`, `folded`, `souffle`, `skillet`, `galette`, `torn`, `bites` or `bowl`;
   the toppings and batter options are listed in `src/content.config.ts`.
 - `order`: the first six appear on the home page.
 

@@ -136,6 +136,16 @@ function bites(art: Art): string {
   return plate() + rows.map(([y, xs]) => xs.map((x) => b(x, y)).join('')).join('') + sugar(200, 204, 110) + crown(204, 160, art.toppings);
 }
 
+/** A dog bowl. Deliberately plain: no sugar or syrup. */
+function bowl(): string {
+  const c = BATTER.oat;
+  const bone = '<path d="M168 218a10 10 0 1 0-13 11a10 10 0 1 0 13 11H232a10 10 0 1 0 13-11a10 10 0 1 0-13-11Z" fill="#fff"/>';
+  return el(210, 268, 156, 24, '#1d1a4a', 'opacity=".2"') + el(200, 178, 124, 30, '#8f0d2b') +
+    cake(142, 178, 46, 13, c) + cake(258, 178, 46, 13, c) + cake(200, 188, 48, 13, c) + cake(168, 160, 46, 13, c) + cake(234, 160, 46, 13, c) + cake(202, 141, 46, 13, c) +
+    `<path d="M76 178A124 30 0 0 0 324 178L346 256Q346 276 200 276T54 256Z" fill="#ec2f4b"/><path d="M262 204Q306 197 324 178L346 256Q346 270 280 274Z" fill="#b9153a"/>` +
+    '<path d="M76 178A124 30 0 0 0 324 178" fill="none" stroke="#ff8fa0" stroke-width="6" stroke-linecap="round"/>' + `<g transform="translate(0 10)">${bone}</g>`;
+}
+
 function souffle(art: Art): string {
   const c = { side: '#fff0bf', rim: '#f7c56a', top: '#e39a40', dark: '#e0a14a' };
   return plate() + el(212, 240, 124, 26, '#1d1a4a', 'opacity=".16"') + cake(136, 230, 70, 50, c) + cake(268, 232, 70, 50, c) + cake(202, 174, 72, 52, c) +
@@ -150,6 +160,7 @@ export function picture(art: Art): string {
     case 'galette': return galette();
     case 'torn': return torn(art);
     case 'bites': return bites(art);
+    case 'bowl': return bowl();
     case 'souffle': return souffle(art);
     default: return plate() + stack(200, 234, 108, art.toppings.includes('corn') ? 4 : 5, art);
   }
