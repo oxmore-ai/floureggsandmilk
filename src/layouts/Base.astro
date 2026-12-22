@@ -1,0 +1,50 @@
+---
+import '@fontsource/caprasimo/400.css';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+interface Props { title: string; description: string; image?: string; jsonLd?: object }
+const { title, description, image = '/images/home.png', jsonLd } = Astro.props;
+const path = Astro.url.pathname;
+const url = Astro.site && new URL(path, Astro.site).href;
+const nav = [['/recipes/', 'Recipes'], ['/basics/', 'Batter basics']];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#ffd02e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="Flour, Eggs and Milk" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {url && <link rel="canonical" href={url} />}
+    {url && <meta property="og:url" content={url} />}
+    {url && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {url && <meta name="twitter:card" content="summary_large_image" />}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site band">
+      <a class="logo" href="/">Flour, Eggs <span>&amp;</span> Milk</a>
+      <nav aria-label="Main">
+        {nav.map(([href, text]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{text}</a>)}
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site band">
+      <div>
+        <a class="logo" href="/">Flour, Eggs <span>&amp;</span> Milk</a>
+        <p>Pancake recipes, thick, thin and everything in between.</p>
+      </div>
+      <nav aria-label="Footer">
+        {nav.map(([href, text]) => <a href={href}>{text}</a>)}
+        <a href="/recipes/?tag=Vegan">Vegan</a>
+        <a href="/recipes/?tag=Gluten-free">Gluten-free</a>
+      </nav>
+    </footer>
+  </body>
+</html>

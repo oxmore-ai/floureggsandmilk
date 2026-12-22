@@ -1,0 +1,40 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+import { TAGS } from './lib/tags';
+
+const ingredient = z.object({
+  /** Leave out for "to serve" items with no fixed amount. */
+  qty: z.number().positive().optional(),
+  /** Leave out for things you count, like eggs. */
+  unit: z.enum(['g', 'ml', 'tsp', 'tbsp', 'pinch']).optional(),
+  /** Use "large egg|large eggs" when the word changes with the amount. */
+  name: z.string(),
+  /** Grams in one US cup, so weights can be shown as cups. Without it, US mode shows ounces. */
+  cup: z.number().positive().optional(),
+});
+
+const recipes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/recipes' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number(),
+    serves: z.number().int().positive(),
+    makes: z.string(),
+    prep: z.number(),
+    cook: z.number(),
+    rest: z.number().default(0),
+    tags: z.array(z.enum(TAGS)),
+    color: z.enum(['butter', 'sky', 'pink', 'mint', 'berry', 'tomato']),
+    art: z.object({
+      kind: z.enum(['stack', 'folded', 'souffle', 'skillet', 'galette', 'torn', 'bites']),
+      toppings: z.array(z.enum(['syrup', 'butter', 'blueberries', 'cherries', 'banana', 'lemon', 'corn', 'strawberries'])).default([]),
+      batter: z.enum(['golden', 'chocolate', 'oat']).default('golden'),
+    }),
+    ingredients: z.array(z.object({ group: z.string().optional(), items: z.array(ingredient) })),
+    steps: z.array(z.object({ do: z.string(), minutes: z.number().optional() })),
+  }),
+});
+
+export const collections = { recipes };

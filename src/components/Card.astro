@@ -1,0 +1,13 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Picture from './Picture.astro';
+import { duration } from '../lib/quantity';
+interface Props { recipe: CollectionEntry<'recipes'> }
+const { recipe: { id, data: r } } = Astro.props;
+const words = [r.title, r.description, ...r.tags, ...r.ingredients.flatMap((g) => g.items.map((i) => i.name))].join(' ').toLowerCase();
+---
+<li class="card" data-tags={r.tags.join(',')} data-words={words}>
+  <div class={`art ${r.color}`}><Picture art={r.art} /></div>
+  <h3><a href={`/recipes/${id}/`}>{r.title}</a></h3>
+  <p>{duration(r.prep + r.cook + r.rest)}, {r.makes}</p>
+</li>

@@ -1,0 +1,58 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Card from '../../components/Card.astro';
+import { TAGS } from '../../lib/tags';
+const recipes = (await getCollection('recipes')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="All pancake recipes | Flour, Eggs and Milk" description="Browse every pancake recipe: fluffy, thin, oven-baked, savoury, vegan and gluten-free.">
+  <section class="title"><div class="band">
+    <h1>Pancake recipes</h1>
+    <form id="find" role="search">
+      <label for="q">Search by name or ingredient</label>
+      <input id="q" type="search" placeholder="Try buckwheat or cherries" autocomplete="off" />
+      <fieldset class="pick">
+        <legend>Show</legend>
+        {['All', ...TAGS].map((t, i) => <label><input type="radio" name="tag" id={`tag-${t}`} value={i ? t : ''} checked={!i} /><span>{t}</span></label>)}
+      </fieldset>
+    </form>
+  </div></section>
+  <section class="band">
+    <h2 id="count" class="count" aria-live="polite">{recipes.length} recipes</h2>
+    <ul class="cards">{recipes.map((r) => <Card recipe={r} />)}</ul>
+    <div id="none" hidden>
+      <p>Nothing matches that. Try a different word, or start again.</p>
+      <button type="button" class="button" id="clear">Show all recipes</button>
+    </div>
+  </section>
+</Base>
+<script>
+  const form = document.getElementById('find') as HTMLFormElement;
+  const q = document.getElementById('q') as HTMLInputElement;
+  const radios = [...form.querySelectorAll<HTMLInputElement>('input[name=tag]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card')];
+  function filter(save = true) {
+    const tag = radios.find((r) => r.checked)?.value ?? '', words = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const c of cards) {
+      const show = (!tag || c.dataset.tags!.split(',').includes(tag)) && words.every((w) => c.dataset.words!.includes(w));
+      c.hidden = !show;
+      if (show) n++;
+    }
+    document.getElementById('count')!.textContent = `${n} ${n === 1 ? 'recipe' : 'recipes'}`;
+    document.getElementById('none')!.hidden = n > 0;
+    if (!save) return;
+    const p = new URLSearchParams();
+    if (tag) p.set('tag', tag);
+    if (q.value.trim()) p.set('q', q.value.trim());
+    history.replaceState(null, '', p.size ? `?${p}` : location.pathname);
+  }
+  const p = new URLSearchParams(location.search);
+  q.value = p.get('q') ?? '';
+  const wanted = radios.find((r) => r.value === (p.get('tag') ?? ''));
+  if (wanted) wanted.checked = true;
+  filter(false);
+  form.addEventListener('input', () => filter());
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.getElementById('clear')!.onclick = () => { q.value = ''; radios[0].checked = true; filter(); q.focus(); };
+</script>

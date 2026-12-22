@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Card from '../components/Card.astro';
+import Ratio from '../components/Ratio.astro';
+import { hero } from '../lib/art';
+const recipes = (await getCollection('recipes')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Flour, Eggs and Milk | Pancake recipes" description="Pancake recipes from fluffy buttermilk stacks to thin crêpes and Dutch babies, with amounts that scale to your table.">
+  <section class="hero">
+    <div class="band">
+      <div class="words">
+        <h1>Flour, eggs and&nbsp;milk</h1>
+        <p>Three things you probably have already, and {recipes.length} good reasons to get the pan out.</p>
+        <a class="button" href="/recipes/">Browse recipes</a>
+        <a class="button quiet" href="#ratio">Work out my batter</a>
+      </div>
+      <svg viewBox="0 0 780 640" role="img" aria-label="A tall stack of pancakes with butter and syrup, between a sack of flour, some eggs and a bottle of milk" set:html={hero} />
+    </div>
+  </section>
+  <section class="band" aria-labelledby="start">
+    <div class="split">
+      <h2 id="start">Good places to start</h2>
+      <a class="more" href="/recipes/">All {recipes.length} recipes</a>
+    </div>
+    <ul class="cards">{recipes.slice(0, 6).map((r) => <Card recipe={r} />)}</ul>
+  </section>
+  <Ratio />
+</Base>

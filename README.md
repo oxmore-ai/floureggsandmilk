@@ -1,0 +1,29 @@
+# Flour, Eggs and Milk
+
+A pancake recipe site. Built with [Astro](https://astro.build) as plain static pages.
+
+```sh
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # type-check, then write the site to dist/
+npm run preview  # serve dist/ locally
+```
+
+## Add a recipe
+
+Copy a file in `src/content/recipes/` and edit it. The file name becomes the web address
+(`dutch-baby.md` → `/recipes/dutch-baby/`), and the text below the second `---` is the "Worth knowing" note.
+The build stops with a clear message if a field is missing or misspelt.
+
+- `ingredients`: amounts are metric. Add `cup` (grams in one US cup) so the US toggle can show cups.
+- `steps`: add `minutes` to give a step a timer. Keep amounts out of the text, because they don't scale.
+- `art`: picks the illustration. `kind` is `stack`, `folded`, `souffle`, `skillet`, `galette`, `torn` or `bites`;
+  the toppings and batter options are listed in `src/content.config.ts`.
+- `order`: the first six appear on the home page.
+
+## Publish
+
+Any static host works (Netlify, Vercel, Cloudflare Pages): build command `npm run build`, output folder `dist`.
+Set the environment variable `SITE_URL` to your full address, such as `https://example.com`, to turn on
+canonical links, share images and the image in recipe search data.
+The site expects to live at the root of a domain, not in a subfolder.
