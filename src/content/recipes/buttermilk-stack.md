@@ -1,5 +1,8 @@
 ---
 title: "Fluffy buttermilk stack"
+seoTitle: "Fluffy buttermilk pancakes"
+cuisine: American
+published: 2026-12-22
 description: "Tall, tender American-style pancakes with a slight tang, built for butter and syrup."
 order: 1
 serves: 4

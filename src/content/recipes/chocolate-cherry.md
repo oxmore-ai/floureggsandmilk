@@ -1,5 +1,6 @@
 ---
 title: "Chocolate cherry pancakes"
+published: 2026-12-22
 description: "Dark cocoa pancakes with melting chocolate and warm cherries. Breakfast, technically."
 order: 12
 serves: 4

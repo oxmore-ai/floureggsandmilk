@@ -5,6 +5,7 @@ import Card from '../../../components/Card.astro';
 import Picture from '../../../components/Picture.astro';
 import { amount, label, duration } from '../../../lib/quantity';
 import { WORDS, langPaths, toLang, url } from '../../../lib/i18n';
+import { abs, crumbs } from '../../../lib/schema';
 import { getRecipes } from '../../../lib/recipes';
 
 export async function getStaticPaths() {
@@ -25,21 +26,33 @@ const { recipe, more } = Astro.props;
 const r = recipe.data;
 const { Content } = await render(recipe.note);
 const total = r.prep + r.cook + r.rest;
-const image = `/images/${recipe.id}.png`;
-const jsonLd = {
-  '@context': 'https://schema.org', '@type': 'Recipe', name: r.title, inLanguage: recipe.translated ? lang : 'en', description: r.description,
-  image: Astro.site ? [new URL(image, Astro.site).href] : undefined,
-  prepTime: `PT${r.prep}M`, cookTime: `PT${r.cook}M`, totalTime: `PT${total}M`,
-  recipeYield: r.servesUnit === 'people' ? [String(r.serves), r.makes] : r.makes, recipeCategory: t.category, keywords: r.tags.map((x) => t.tags[x]).join(', '),
-  recipeIngredient: r.ingredients.flatMap((g) => g.items.map((i) => `${amount(i, 1, 'metric', lang)} ${label(i, 1, lang)}`.trim())),
-  recipeInstructions: r.steps.map((s) => ({ '@type': 'HowToStep', text: s.do })),
-};
+const site = Astro.site;
+const here = url(recipe.translated ? lang : 'en', `/recipes/${recipe.id}/`);
+const diets = { Vegan: 'VeganDiet', 'Gluten-free': 'GlutenFreeDiet' } as Record<string, string>;
+const schema = [
+  {
+    '@type': 'Recipe', '@id': abs(site, `${here}#recipe`), name: r.seoTitle ?? r.title, alternateName: r.seoTitle && r.title,
+    description: r.description, url: abs(site, here), mainEntityOfPage: abs(site, here), inLanguage: recipe.translated ? lang : 'en',
+    image: ['1x1', '4x3', '16x9'].map((x) => abs(site, `/images/${recipe.id}-${x}.png`)),
+    author: { '@id': abs(site, '/#org') }, publisher: { '@id': abs(site, '/#org') }, datePublished: r.published.toISOString().slice(0, 10),
+    prepTime: `PT${r.prep + r.rest}M`, cookTime: `PT${r.cook}M`, totalTime: `PT${total}M`,
+    recipeYield: r.servesUnit === 'people' ? [String(r.serves), r.makes] : r.makes,
+    recipeCategory: t.category, recipeCuisine: r.cuisine, keywords: r.tags.map((x) => t.tags[x]).join(', '),
+    suitableForDiet: r.tags.filter((x) => diets[x]).map((x) => `https://schema.org/${diets[x]}`),
+    recipeIngredient: r.ingredients.flatMap((g) => g.items.map((i) => `${amount(i, 1, 'metric', lang)} ${label(i, 1, lang)}`.trim())),
+    recipeInstructions: r.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s.do, url: abs(site, `${here}#step-${i + 1}`) })),
+  },
+  crumbs(site, [[t.home, url(lang, '/')], [t.recipes, url(lang, '/recipes/')], [r.title, here]]),
+];
 const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, total]].filter(([, m]) => m) as [string, number][];
 ---
-<Base lang={lang} path={`/recipes/${recipe.id}/`} title={`${r.title} | Flour, Eggs and Milk`} description={r.description} image={image} jsonLd={jsonLd}>
+<Base lang={lang} path={`/recipes/${recipe.id}/`} title={`${t.seoRecipe(r.seoTitle ?? r.title)} | Flour, Eggs and Milk`} description={r.description} type="article"
+  image={`/images/${recipe.id}-16x9.png`} imageAlt={t.picture(r.title)} schema={schema} available={recipe.langs}
+  markdown={recipe.translated ? url(lang, `/recipes/${recipe.id}.md`) : undefined}>
   <article>
     <header class={`lead ${r.color}`}><div class="band">
       <div>
+        <nav class="crumbs" aria-label={t.path}><a href={url(lang, '/recipes/')}>{t.recipes}</a></nav>
         <h1>{r.title}</h1>
         <p>{r.description}</p>
         <dl class="facts">
@@ -89,8 +102,8 @@ const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, t
           </div>
         </div>
         <ol>
-          {r.steps.map((s) => (
-            <li>
+          {r.steps.map((s, i) => (
+            <li id={`step-${i + 1}`}>
               <p>{s.do}</p>
               {s.minutes && <button type="button" class="timer" data-minutes={s.minutes}>{t.timer(duration(s.minutes, lang))}</button>}
             </li>

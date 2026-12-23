@@ -1,5 +1,6 @@
 ---
 title: "Dutch baby"
+seoTitle: "Dutch baby, la tortita gigante al horno"
 description: "Una sola tortita enorme que trepa por los bordes de la sartén caliente y luego baja en pliegues cremosos."
 makes: "1 tortita grande"
 groups: ["Para servir"]

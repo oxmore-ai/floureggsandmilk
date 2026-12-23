@@ -1,5 +1,6 @@
 ---
 title: "Poffertjes"
+seoTitle: "Poffertjes, mini-pancakes néerlandais"
 description: "De petits pancakes néerlandais tout gonflés, levés à la levure et ensevelis sous le beurre et le sucre glace."
 makes: "environ 40 pièces"
 groups: ["Pour servir"]

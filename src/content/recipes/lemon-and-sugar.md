@@ -1,6 +1,9 @@
 ---
 title: "Lemon and sugar pancakes"
-description: "The thin, lacy-edged Pancake Day classic. Three ingredients, a hot pan and plenty of lemon."
+seoTitle: "Lemon and sugar pancakes for Pancake Day"
+cuisine: British
+published: 2026-12-22
+description: "The thin, lacy-edged Pancake Day classic. Flour, eggs, milk, a hot pan and plenty of lemon."
 order: 2
 serves: 4
 makes: "8 to 10 pancakes"

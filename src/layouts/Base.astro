@@ -1,13 +1,18 @@
 ---
 import '@fontsource/caprasimo/400.css';
+import displayFont from '@fontsource/caprasimo/files/caprasimo-latin-400-normal.woff2?url';
+import textFont from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { LANGS, WORDS, url, type Lang } from '../lib/i18n';
-interface Props { lang?: Lang; /** The address without its language folder. */ path?: string; title: string; description: string; image?: string; jsonLd?: object }
-const { lang = 'en', path = '/', title, description, image = '/images/home.png', jsonLd } = Astro.props;
+import { BRAND, org } from '../lib/schema';
+interface Props { lang?: Lang; /** The address without its language folder. */ path?: string; title: string; description: string; image?: string; imageAlt?: string; type?: string; schema?: object[]; markdown?: string; noindex?: boolean; /** Languages this page is really translated into. */ available?: Lang[] }
+const { lang = 'en', path = '/', title, description, image = '/images/home-16x9.png', imageAlt, type = 'website', schema = [], markdown, noindex, available = Object.keys(LANGS) as Lang[] } = Astro.props;
 const t = WORDS[lang];
 const langs = Object.entries(LANGS) as [Lang, string][];
 const full = (l: Lang) => new URL(url(l, path), Astro.site).href;
+const own = available.includes(lang) ? lang : 'en';
+const LOCALES: Record<Lang, string> = { en: 'en_GB', fr: 'fr_FR', de: 'de_DE', es: 'es_ES' };
 const nav = [['/recipes/', t.recipes], ['/basics/', t.basics]];
 ---
 <!doctype html>
@@ -19,16 +24,27 @@ const nav = [['/recipes/', t.recipes], ['/basics/', t.basics]];
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffd02e" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:site_name" content="Flour, Eggs and Milk" />
+    <meta property="og:site_name" content={BRAND} />
+    <meta property="og:type" content={type} />
+    <meta property="og:locale" content={LOCALES[own]} />
+    {available.filter((l) => l !== own).map((l) => <meta property="og:locale:alternate" content={LOCALES[l]} />)}
+    <meta name="robots" content={noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
+    {markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {Astro.site && <link rel="canonical" href={full(lang)} />}
-    {Astro.site && <meta property="og:url" content={full(lang)} />}
+    {Astro.site && !noindex && <link rel="canonical" href={full(own)} />}
+    {Astro.site && <meta property="og:url" content={full(own)} />}
     {Astro.site && <meta property="og:image" content={new URL(image, Astro.site).href} />}
+    {Astro.site && <meta property="og:image:width" content="1200" />}
+    {Astro.site && <meta property="og:image:height" content="675" />}
+    {Astro.site && <meta property="og:image:alt" content={imageAlt ?? t.heroAlt} />}
     {Astro.site && <meta name="twitter:card" content="summary_large_image" />}
-    {Astro.site && langs.map(([l]) => <link rel="alternate" hreflang={l} href={full(l)} />)}
-    {Astro.site && <link rel="alternate" hreflang="x-default" href={full('en')} />}
-    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+    {Astro.site && !noindex && available.map((l) => <link rel="alternate" hreflang={l} href={full(l)} />)}
+    {Astro.site && !noindex && <link rel="alternate" hreflang="x-default" href={full('en')} />}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': [org(Astro.site), ...schema] }).replace(/</g, '\\u003c')} />}
   </head>
   <body>
     <a class="skip" href="#main">{t.skip}</a>

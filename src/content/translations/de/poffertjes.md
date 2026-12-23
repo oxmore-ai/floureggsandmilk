@@ -1,5 +1,6 @@
 ---
 title: "Poffertjes"
+seoTitle: "Poffertjes (holländische Mini-Pfannkuchen)"
 description: "Kleine, luftige Pfannkuchen aus den Niederlanden, mit Hefe gelockert und unter Butter und Puderzucker begraben."
 makes: "etwa 40 Stück"
 groups: ["Zum Servieren"]

@@ -1,5 +1,8 @@
 ---
 title: "Kaiserschmarrn"
+seoTitle: "Kaiserschmarrn (Austrian torn pancake)"
+cuisine: Austrian
+published: 2026-12-22
 description: "Austria’s torn, caramelised pancake, buttery and light, with plums on the side."
 order: 7
 serves: 4

@@ -1,5 +1,6 @@
 ---
 title: "Banana oat pancakes"
+published: 2026-12-22
 description: "Made in a blender with oats in place of flour. The banana does most of the sweetening."
 order: 9
 serves: 2

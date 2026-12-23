@@ -1,5 +1,8 @@
 ---
 title: "Blueberry pancakes"
+seoTitle: "Fluffy blueberry pancakes"
+cuisine: American
+published: 2026-12-22
 description: "Soft, thick pancakes with berries that burst in the pan. The trick is adding them after you pour."
 order: 3
 serves: 4

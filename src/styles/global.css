@@ -113,8 +113,11 @@ button:disabled { opacity: .35; cursor: default; }
 #none p { margin: 24px 0 16px; }
 
 /* Recipe */
+.crumbs a { min-height: 44px; }
+.crumbs a::before { content: '←'; margin-right: 8px; }
+.method li { scroll-margin-top: 20px; }
 .lead .band { padding-block: clamp(20px, 3vw, 44px); }
-.lead h1 + p { font-size: 20px; margin: 18px 0 24px; max-width: 44ch; }
+.lead h1 + p {  font-size: 20px; margin: 18px 0 24px; max-width: 44ch; }
 .facts { display: flex; flex-wrap: wrap; gap: 14px 34px; }
 .facts dt { font-size: 15px; font-weight: 600; }
 .facts dd { font: 24px/1.2 var(--display); }

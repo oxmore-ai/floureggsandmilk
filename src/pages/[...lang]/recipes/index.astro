@@ -2,14 +2,16 @@
 import Base from '../../../layouts/Base.astro';
 import Card from '../../../components/Card.astro';
 import { TAGS } from '../../../lib/tags';
-import { WORDS, langPaths, toLang } from '../../../lib/i18n';
+import { WORDS, langPaths, toLang, url } from '../../../lib/i18n';
+import { crumbs, list } from '../../../lib/schema';
 import { getRecipes } from '../../../lib/recipes';
 export const getStaticPaths = langPaths;
 const lang = toLang(Astro.params.lang);
 const t = WORDS[lang];
 const recipes = await getRecipes(lang);
 ---
-<Base lang={lang} path="/recipes/" title={`${t.listTitle} | Flour, Eggs and Milk`} description={t.listDescription}>
+<Base lang={lang} path="/recipes/" title={`${t.listTitle} | Flour, Eggs and Milk`} description={t.listDescription}
+  schema={[list(Astro.site, lang, recipes), crumbs(Astro.site, [[t.home, url(lang, '/')], [t.recipes, url(lang, '/recipes/')]])]}>
   <section class="title"><div class="band">
     <h1>{t.listHeading}</h1>
     <form id="find" role="search">

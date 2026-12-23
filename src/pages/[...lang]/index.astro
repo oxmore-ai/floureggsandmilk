@@ -4,13 +4,14 @@ import Card from '../../components/Card.astro';
 import Ratio from '../../components/Ratio.astro';
 import { hero } from '../../lib/art';
 import { WORDS, langPaths, toLang, url } from '../../lib/i18n';
+import { list, website } from '../../lib/schema';
 import { getRecipes } from '../../lib/recipes';
 export const getStaticPaths = langPaths;
 const lang = toLang(Astro.params.lang);
 const t = WORDS[lang];
 const recipes = await getRecipes(lang);
 ---
-<Base lang={lang} path="/" title={`Flour, Eggs and Milk | ${t.homeTitle}`} description={t.homeDescription}>
+<Base lang={lang} path="/" title={`Flour, Eggs and Milk | ${t.homeTitle}`} description={t.homeDescription} schema={[website(Astro.site, lang), list(Astro.site, lang, recipes)]}>
   <section class="hero">
     <div class="band">
       <div class="words">

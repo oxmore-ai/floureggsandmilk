@@ -1,5 +1,7 @@
 ---
 title: "Buckwheat galettes with ham and egg"
+cuisine: French
+published: 2026-12-22
 description: "The savoury crêpe of Brittany: nutty buckwheat folded round ham, cheese and a runny egg."
 order: 6
 serves: 4

@@ -1,5 +1,6 @@
 ---
 title: "Fluffy vegan pancakes"
+published: 2026-12-22
 description: "No eggs, no milk, no compromise on height. Soy milk and vinegar do the lifting."
 order: 10
 serves: 4

@@ -1,5 +1,7 @@
 ---
 title: "Banana oat pancakes for dogs"
+seoTitle: "Dog pancakes with banana and oats"
+published: 2026-12-22
 description: "Mini pancakes your dog can share. Just oats, banana and egg, with none of the sugar, salt, butter or syrup."
 order: 13
 serves: 1

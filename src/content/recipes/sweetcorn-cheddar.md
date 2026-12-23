@@ -1,5 +1,6 @@
 ---
 title: "Sweetcorn and cheddar pancakes"
+published: 2026-12-22
 description: "Crisp-edged, savoury and packed with corn. Good at breakfast, better at supper."
 order: 11
 serves: 4

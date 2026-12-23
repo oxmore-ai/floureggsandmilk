@@ -18,6 +18,11 @@ const recipes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/recipes' }),
   schema: z.object({
     title: z.string(),
+    /** The words people search for, used in the browser tab and search results. Defaults to the title. */
+    seoTitle: z.string().optional(),
+    /** Where the dish comes from, for search engines. */
+    cuisine: z.string().optional(),
+    published: z.coerce.date(),
     description: z.string(),
     order: z.number(),
     serves: z.number().int().positive(),
@@ -43,7 +48,7 @@ const recipes = defineCollection({
 const translations = defineCollection({
   loader: glob({ pattern: '*/*.md', base: './src/content/translations' }),
   schema: z.object({
-    title: z.string(), description: z.string(), makes: z.string(),
+    title: z.string(), seoTitle: z.string().optional(), description: z.string(), makes: z.string(),
     groups: z.array(z.string()), ingredients: z.array(z.string()), steps: z.array(z.string()),
   }).strict(),
 });

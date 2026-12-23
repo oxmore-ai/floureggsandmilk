@@ -1,5 +1,6 @@
 ---
 title: "Kaiserschmarrn"
+seoTitle: "Kaiserschmarrn, la tortita austriaca"
 description: "La tortita austriaca desgarrada y caramelizada, ligera y con mucha mantequilla, acompañada de ciruelas."
 makes: "1 sartén grande"
 groups: ["Para servir"]

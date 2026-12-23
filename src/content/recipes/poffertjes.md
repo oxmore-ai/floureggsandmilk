@@ -1,5 +1,8 @@
 ---
 title: "Poffertjes"
+seoTitle: "Poffertjes (Dutch mini pancakes)"
+cuisine: Dutch
+published: 2026-12-22
 description: "Puffy little Dutch pancakes, raised with yeast and buried under butter and icing sugar."
 order: 8
 serves: 4

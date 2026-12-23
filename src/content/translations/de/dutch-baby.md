@@ -1,5 +1,6 @@
 ---
 title: "Dutch Baby"
+seoTitle: "Dutch Baby (Ofenpfannkuchen)"
 description: "Ein einziger großer Pfannkuchen, der in der heißen Pfanne am Rand hochklettert und dann in cremige Falten sinkt."
 makes: "1 großer Pfannkuchen"
 groups: ["Zum Servieren"]

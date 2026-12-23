@@ -31,6 +31,17 @@ The site is in English, French, German and Spanish. English is at the root and t
 - Menus and buttons: `src/lib/i18n.ts`. The batter tips page: `src/lib/basics.ts`.
 - To add a language, add it to `LANGS` in `src/lib/i18n.ts`; the type check then lists everything left to translate.
 
+## Search and AI assistants
+
+All of this is generated at build time, and needs `SITE_URL` to be set:
+
+- Structured data on every page (`src/lib/schema.ts`), `/sitemap.xml`, `/robots.txt` and links between languages.
+- `/llms.txt`, plus a Markdown copy of each recipe (`/recipes/dutch-baby.md`).
+- Per recipe: `seoTitle` is the search-result title, `cuisine` and `published` feed structured data.
+- Questions and answers on the batter page: `src/lib/faq.ts`.
+
+Don't add ratings, reviews or nutrition to the structured data unless they are real and visible on the page.
+
 ## Publish
 
 On Cloudflare Workers, connect the repository and use build command `npm run build` and deploy command

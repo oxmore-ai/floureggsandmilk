@@ -1,5 +1,8 @@
 ---
 title: "Dutch baby"
+seoTitle: "Dutch baby pancake"
+cuisine: American
+published: 2026-12-22
 description: "One big pancake that climbs the sides of a hot skillet, then settles into custardy folds."
 order: 5
 serves: 4

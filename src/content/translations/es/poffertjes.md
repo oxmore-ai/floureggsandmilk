@@ -1,5 +1,6 @@
 ---
 title: "Poffertjes"
+seoTitle: "Poffertjes, minitortitas holandesas"
 description: "Tortitas holandesas pequeñas e infladas, hechas con levadura y sepultadas en mantequilla y azúcar glas."
 makes: "unas 40"
 groups: ["Para servir"]

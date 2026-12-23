@@ -1,5 +1,8 @@
 ---
 title: "Japanese soufflé pancakes"
+seoTitle: "Japanese soufflé pancakes"
+cuisine: Japanese
+published: 2026-12-22
 description: "Cloud-soft and wobbly, held up by whisked egg whites and a slow, covered cook."
 order: 4
 serves: 2

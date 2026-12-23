@@ -2,12 +2,19 @@
 import Base from '../../layouts/Base.astro';
 import Ratio from '../../components/Ratio.astro';
 import { BASICS } from '../../lib/basics';
-import { langPaths, toLang } from '../../lib/i18n';
+import { FAQ } from '../../lib/faq';
+import { WORDS, langPaths, toLang, url } from '../../lib/i18n';
+import { crumbs } from '../../lib/schema';
 export const getStaticPaths = langPaths;
 const lang = toLang(Astro.params.lang);
 const b = BASICS[lang];
+const faq = FAQ[lang];
+const schema = [
+  { '@type': 'FAQPage', inLanguage: lang, mainEntity: faq.items.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+  crumbs(Astro.site, [[WORDS[lang].home, url(lang, '/')], [b.title, url(lang, '/basics/')]]),
+];
 ---
-<Base lang={lang} path="/basics/" title={`${b.title} | Flour, Eggs and Milk`} description={b.description}>
+<Base lang={lang} path="/basics/" title={`${faq.seo} | Flour, Eggs and Milk`} description={b.description} schema={schema}>
   <section class="title"><div class="band">
     <h1>{b.title}</h1>
     <p>{b.lead}</p>
@@ -25,4 +32,8 @@ const b = BASICS[lang];
     <h2 id="swaps">{b.out}</h2>
     <div class="grid">{b.swaps.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
   </div></section>
+  <section class="band" aria-labelledby="faq">
+    <h2 id="faq">{faq.title}</h2>
+    <div class="grid two">{faq.items.map(([q, a]) => <div><h3>{q}</h3><p>{a}</p></div>)}</div>
+  </section>
 </Base>

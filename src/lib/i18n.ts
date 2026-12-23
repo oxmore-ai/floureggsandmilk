@@ -18,7 +18,7 @@ export interface Words {
   listTitle: string; listDescription: string; listHeading: string; search: string; placeholder: string; show: string; any: string;
   count: (n: number) => string; none: string; clear: string;
   prep: string; rest: string; cook: string; total: string; picture: (t: string) => string;
-  ingredients: string; servings: string; fewer: string; more: string; serves: (n: number) => string; batches: (n: number) => string; unitsLabel: string;
+  ingredients: string; servings: string; fewer: string; more: string; serves: (n: number) => string; batches: (n: number) => string; seoRecipe: (t: string) => string; home: string; path: string; unitsLabel: string;
   metric: string; us: string; makes: (s: string) => string; method: string; awake: string; print: string;
   timer: (d: string) => string; left: (t: string) => string; done: string; finished: (d: string) => string;
   tip: string; next: string; untranslated: string; category: string;
@@ -47,6 +47,7 @@ const en: Words = {
   listTitle: 'All pancake recipes', listDescription: 'Browse every pancake recipe: fluffy, thin, oven-baked, savoury, vegan and gluten-free.',
   listHeading: 'Pancake recipes', search: 'Search by name or ingredient', placeholder: 'Try buckwheat or cherries', show: 'Show', any: 'All',
   count: (n) => `${n} ${n === 1 ? 'recipe' : 'recipes'}`, none: 'Nothing matches that. Try a different word, or start again.', clear: 'Show all recipes',
+  seoRecipe: (t) => `${t} recipe`, home: 'Home', path: 'Breadcrumb',
   prep: 'Prep', rest: 'Rest', cook: 'Cook', total: 'Total', picture: (t) => `Illustration of ${t}`,
   ingredients: 'Ingredients', servings: 'Servings', fewer: 'Fewer servings', more: 'More servings', serves: (n) => `Serves ${n}`, batches: (n) => `${n} ${n === 1 ? 'batch' : 'batches'}`, unitsLabel: 'Units',
   metric: 'Metric', us: 'US cups', makes: (s) => `Makes ${s}`, method: 'Method', awake: 'Keep screen on', print: 'Print',
@@ -77,6 +78,7 @@ const fr: Words = {
   listTitle: 'Toutes les recettes', listDescription: 'Toutes nos recettes de pancakes et de crêpes : moelleuses, fines, au four, salées, véganes et sans gluten.',
   listHeading: 'Pancakes et crêpes', search: 'Chercher par nom ou par ingrédient', placeholder: 'Par exemple sarrasin ou cerises', show: 'Afficher', any: 'Tout',
   count: (n) => `${n} ${n < 2 ? 'recette' : 'recettes'}`, none: 'Aucun résultat. Essayez un autre mot ou repartez de zéro.', clear: 'Voir toutes les recettes',
+  seoRecipe: (t) => `${t} : la recette`, home: 'Accueil', path: 'Fil d’Ariane',
   prep: 'Préparation', rest: 'Repos', cook: 'Cuisson', total: 'Total', picture: (t) => `Illustration : ${t}`,
   ingredients: 'Ingrédients', servings: 'Portions', fewer: 'Moins de portions', more: 'Plus de portions', serves: (n) => `${n} pers.`, batches: (n) => `${n} ${n < 2 ? 'fournée' : 'fournées'}`, unitsLabel: 'Unités',
   metric: 'Métrique', us: 'Tasses US', makes: (s) => `Quantité : ${s}`, method: 'Préparation', awake: 'Garder l’écran allumé', print: 'Imprimer',
@@ -107,6 +109,7 @@ const de: Words = {
   listTitle: 'Alle Pfannkuchenrezepte', listDescription: 'Alle Pfannkuchenrezepte: fluffig, dünn, aus dem Ofen, herzhaft, vegan und glutenfrei.',
   listHeading: 'Pfannkuchen-Rezepte', search: 'Nach Name oder Zutat suchen', placeholder: 'Zum Beispiel Buchweizen', show: 'Anzeigen', any: 'Alle',
   count: (n) => `${n} ${n === 1 ? 'Rezept' : 'Rezepte'}`, none: 'Dazu gibt es nichts. Versuch ein anderes Wort oder fang neu an.', clear: 'Alle Rezepte zeigen',
+  seoRecipe: (t) => `${t}: Rezept`, home: 'Startseite', path: 'Brotkrümelnavigation',
   prep: 'Vorbereitung', rest: 'Ruhezeit', cook: 'Kochzeit', total: 'Gesamt', picture: (t) => `Illustration: ${t}`,
   ingredients: 'Zutaten', servings: 'Portionen', fewer: 'Weniger Portionen', more: 'Mehr Portionen', serves: (n) => `${n} Pers.`, batches: (n) => `${n} ${n === 1 ? 'Teigmenge' : 'Teigmengen'}`, unitsLabel: 'Einheiten',
   metric: 'Metrisch', us: 'US-Cups', makes: (s) => `Ergibt ${s}`, method: 'Zubereitung', awake: 'Bildschirm anlassen', print: 'Drucken',
@@ -137,6 +140,7 @@ const es: Words = {
   listTitle: 'Todas las recetas', listDescription: 'Todas las recetas de tortitas y crepes: esponjosas, finas, al horno, saladas, veganas y sin gluten.',
   listHeading: 'Tortitas y crepes', search: 'Buscar por nombre o ingrediente', placeholder: 'Por ejemplo, sarraceno', show: 'Mostrar', any: 'Todas',
   count: (n) => `${n} ${n === 1 ? 'receta' : 'recetas'}`, none: 'No hay resultados. Prueba con otra palabra o empieza de nuevo.', clear: 'Ver todas las recetas',
+  seoRecipe: (t) => `${t}: receta`, home: 'Inicio', path: 'Ruta de navegación',
   prep: 'Preparación', rest: 'Reposo', cook: 'Cocción', total: 'Total', picture: (t) => `Ilustración: ${t}`,
   ingredients: 'Ingredientes', servings: 'Raciones', fewer: 'Menos raciones', more: 'Más raciones', serves: (n) => `${n} pers.`, batches: (n) => `${n} ${n === 1 ? 'tanda' : 'tandas'}`, unitsLabel: 'Unidades',
   metric: 'Métrico', us: 'Tazas US', makes: (s) => `Cantidad: ${s}`, method: 'Elaboración', awake: 'Mantener pantalla encendida', print: 'Imprimir',

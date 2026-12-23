@@ -4,7 +4,7 @@ import Picture from '../components/Picture.astro';
 import { WORDS } from '../lib/i18n';
 const t = WORDS.en;
 ---
-<Base title="Page not found | Flour, Eggs and Milk" description="This page could not be found.">
+<Base title="Page not found | Flour, Eggs and Milk" description="This page could not be found." noindex>
   <section class="lead butter"><div class="band">
     <div><h1 id="lost">{t.lost}</h1><p id="lost-text">{t.lostText}</p><a class="button" id="lost-link" href="/recipes/">{t.browse}</a></div>
     <Picture art={{ kind: 'torn', toppings: [], batter: 'golden' }} />

@@ -1,5 +1,6 @@
 ---
 title: "Dutch baby"
+seoTitle: "Dutch baby, le pancake géant au four"
 description: "Un seul grand pancake qui grimpe sur les bords de la poêle brûlante, puis retombe en plis fondants."
 makes: "1 grand pancake"
 groups: ["Pour servir"]

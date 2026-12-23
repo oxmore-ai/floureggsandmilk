@@ -1,5 +1,6 @@
 ---
 title: "Kaiserschmarrn"
+seoTitle: "Kaiserschmarrn, le pancake autrichien"
 description: "Le pancake autrichien déchiré et caramélisé, léger et beurré, servi avec des prunes."
 makes: "1 grande poêle"
 groups: ["Pour servir"]
