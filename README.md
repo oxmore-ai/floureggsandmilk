@@ -31,6 +31,13 @@ The site is in English, French, German and Spanish. English is at the root and t
 - Menus and buttons: `src/lib/i18n.ts`. The batter tips page: `src/lib/basics.ts`.
 - To add a language, add it to `LANGS` in `src/lib/i18n.ts`; the type check then lists everything left to translate.
 
+## Equipment page and Amazon links
+
+Everything is in `src/lib/equipment.ts`. Put your Amazon Associates tag for each country in `AMAZON` at the top.
+The affiliate notice appears on a language's page as soon as its tag is set. To link to one product instead of a
+search, replace an item's `search` with the full Amazon product address. Amazon doesn't allow its prices or photos
+to be copied onto the page.
+
 ## Search and AI assistants
 
 All of this is generated at build time, using the address in `astro.config.mjs`:

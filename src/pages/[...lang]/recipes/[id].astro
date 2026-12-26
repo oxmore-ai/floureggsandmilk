@@ -6,6 +6,7 @@ import Picture from '../../../components/Picture.astro';
 import { amount, label, duration } from '../../../lib/quantity';
 import { WORDS, langPaths, toLang, url } from '../../../lib/i18n';
 import { abs, crumbs } from '../../../lib/schema';
+import { EQUIPMENT, KIT, USED_IN } from '../../../lib/equipment';
 import { getRecipes } from '../../../lib/recipes';
 
 export async function getStaticPaths() {
@@ -44,6 +45,7 @@ const schema = [
   },
   crumbs(site, [[t.home, url(lang, '/')], [t.recipes, url(lang, '/recipes/')], [r.title, here]]),
 ];
+const kit = KIT.filter((k) => USED_IN[k].includes(recipe.id));
 const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, total]].filter(([, m]) => m) as [string, number][];
 ---
 <Base lang={lang} path={`/recipes/${recipe.id}/`} title={`${t.seoRecipe(r.seoTitle ?? r.title)} | Flour, Eggs and Milk`} description={r.description} type="article"
@@ -92,6 +94,7 @@ const facts = [[t.prep, r.prep], [t.rest, r.rest], [t.cook, r.cook], [t.total, t
             </ul>
           </Fragment>
         ))}
+        {kit.length > 0 && <p class="useful" lang={lang}><b>{EQUIPMENT[lang].useful}:</b> {kit.map((k, i) => <Fragment>{i > 0 && ', '}<a href={url(lang, `/equipment/#${k}`)}>{EQUIPMENT[lang].items[k].name}</a></Fragment>)}</p>}
       </section>
       <section class="method" aria-labelledby="method">
         <div class="split">

@@ -6,7 +6,7 @@ import { abs } from '../lib/schema';
 export const GET: APIRoute = async ({ site }) => {
   const all = Object.keys(LANGS) as Lang[];
   const pages: { path: string; langs: Lang[]; image?: string }[] = [
-    ...['/', '/recipes/', '/basics/'].map((path) => ({ path, langs: all })),
+    ...['/', '/recipes/', '/basics/', '/equipment/'].map((path) => ({ path, langs: all })),
     ...(await getRecipes('en')).map((r) => ({ path: `/recipes/${r.id}/`, langs: r.langs, image: `/images/${r.id}-4x3.png` })),
   ];
   const link = (l: string, href: string) => `<xhtml:link rel="alternate" hreflang="${l}" href="${href}"/>`;

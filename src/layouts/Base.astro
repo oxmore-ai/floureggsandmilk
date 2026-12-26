@@ -5,6 +5,7 @@ import textFont from '@fontsource-variable/figtree/files/figtree-latin-wght-norm
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { LANGS, WORDS, url, type Lang } from '../lib/i18n';
+import { EQUIPMENT } from '../lib/equipment';
 import { BRAND, org } from '../lib/schema';
 interface Props { lang?: Lang; /** The address without its language folder. */ path?: string; title: string; description: string; image?: string; imageAlt?: string; type?: string; schema?: object[]; markdown?: string; noindex?: boolean; /** Languages this page is really translated into. */ available?: Lang[] }
 const { lang = 'en', path = '/', title, description, image = '/images/home-16x9.png', imageAlt, type = 'website', schema = [], markdown, noindex, available = Object.keys(LANGS) as Lang[] } = Astro.props;
@@ -13,7 +14,7 @@ const langs = Object.entries(LANGS) as [Lang, string][];
 const full = (l: Lang) => new URL(url(l, path), Astro.site).href;
 const own = available.includes(lang) ? lang : 'en';
 const LOCALES: Record<Lang, string> = { en: 'en_GB', fr: 'fr_FR', de: 'de_DE', es: 'es_ES' };
-const nav = [['/recipes/', t.recipes], ['/basics/', t.basics]];
+const nav = [['/recipes/', t.recipes], ['/basics/', t.basics], ['/equipment/', EQUIPMENT[lang].nav]];
 ---
 <!doctype html>
 <html lang={lang === 'en' ? 'en-GB' : lang}>

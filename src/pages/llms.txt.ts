@@ -22,6 +22,7 @@ ${recipes.map((r) => `- [${r.data.seoTitle ?? r.data.title}](${abs(site, `/recip
 ## Guides
 
 - [Batter basics](${abs(site, '/basics/')}): Batter ratios, resting, heat, fixes for common problems and ingredient swaps.
+- [Pancake equipment](${abs(site, '/equipment/')}): What to look for in a pan, which tools help and what to skip.
 
 ## Quick answers
 

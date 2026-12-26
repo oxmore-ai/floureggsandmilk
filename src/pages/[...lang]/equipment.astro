@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import { AMAZON, EQUIPMENT, KIT, KIT_COLOR, USED_IN, amazon } from '../../lib/equipment';
+import { WORDS, langPaths, toLang, url } from '../../lib/i18n';
+import { KIT_ART } from '../../lib/kit-art';
+import { getRecipes } from '../../lib/recipes';
+import { crumbs } from '../../lib/schema';
+export const getStaticPaths = langPaths;
+const lang = toLang(Astro.params.lang);
+const e = EQUIPMENT[lang];
+const titles = new Map((await getRecipes(lang)).map((r) => [r.id, r.data.title]));
+const name = (id: string) => {
+  const title = titles.get(id);
+  if (!title) throw new Error(`src/lib/equipment.ts mentions a recipe that doesn't exist: ${id}`);
+  return title;
+};
+---
+<Base lang={lang} path="/equipment/" title={`${e.seo} | Flour, Eggs and Milk`} description={e.description}
+  schema={[crumbs(Astro.site, [[WORDS[lang].home, url(lang, '/')], [e.title, url(lang, '/equipment/')]])]}>
+  <section class="title"><div class="band">
+    <h1>{e.title}</h1>
+    <p>{e.lead}</p>
+    {AMAZON[lang].tag && <p class="affiliate">{e.notice}</p>}
+  </div></section>
+  <section class="band">
+    <ul class="kit">
+      {KIT.map((k) => (
+        <li id={k}>
+          <div class={`art ${KIT_COLOR[k]}`}><svg viewBox="0 0 400 300" aria-hidden="true" set:html={KIT_ART[k]} /></div>
+          <div>
+            <h2>{e.items[k].name}</h2>
+            <p>{e.items[k].text}</p>
+            <p class="uses">{e.usedIn}: {USED_IN[k].map((id, i) => <Fragment>{i > 0 && ', '}<a href={url(lang, `/recipes/${id}/`)}>{name(id)}</a></Fragment>)}</p>
+            <a class="button" href={amazon(lang, e.items[k].search)} target="_blank" rel="sponsored nofollow noopener">{e.buy}<span class="sr">: {e.items[k].name} ({e.newTab})</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <section class="sky" aria-labelledby="skip"><div class="band">
+    <h2 id="skip">{e.skipTitle}</h2>
+    <p class="after">{e.skip}</p>
+  </div></section>
+</Base>
