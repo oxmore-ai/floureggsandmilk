@@ -6,7 +6,7 @@ import type { Lang } from './i18n';
  * links still work but earn nothing, and the affiliate notice stays hidden.
  */
 export const AMAZON: Record<Lang, { store: string; tag: string }> = {
-  en: { store: 'www.amazon.co.uk', tag: '' },
+  en: { store: 'www.amazon.co.uk', tag: 'rjmlb20-21' },
   fr: { store: 'www.amazon.fr', tag: '' },
   de: { store: 'www.amazon.de', tag: '' },
   es: { store: 'www.amazon.es', tag: '' },
