@@ -7,9 +7,9 @@ import type { Lang } from './i18n';
  */
 export const AMAZON: Record<Lang, { store: string; tag: string }> = {
   en: { store: 'www.amazon.co.uk', tag: 'rjmlb20-21' },
-  fr: { store: 'www.amazon.fr', tag: '' },
-  de: { store: 'www.amazon.de', tag: '' },
-  es: { store: 'www.amazon.es', tag: '' },
+  fr: { store: 'www.amazon.fr', tag: 'rjmlb20-21' },
+  de: { store: 'www.amazon.de', tag: 'rjmlb20-21' },
+  es: { store: 'www.amazon.es', tag: 'rjmlb20-21' },
 };
 
 /** `search` is an Amazon search, or a full product address to link to one product. */
