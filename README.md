@@ -33,7 +33,7 @@ The site is in English, French, German and Spanish. English is at the root and t
 
 ## Search and AI assistants
 
-All of this is generated at build time, and needs `SITE_URL` to be set:
+All of this is generated at build time, using the address in `astro.config.mjs`:
 
 - Structured data on every page (`src/lib/schema.ts`), `/sitemap.xml`, `/robots.txt` and links between languages.
 - `/llms.txt`, plus a Markdown copy of each recipe (`/recipes/dutch-baby.md`).
@@ -47,6 +47,6 @@ Don't add ratings, reviews or nutrition to the structured data unless they are r
 On Cloudflare Workers, connect the repository and use build command `npm run build` and deploy command
 `npx wrangler deploy`. `wrangler.jsonc` does the rest.
 Any other static host works too: build command `npm run build`, output folder `dist`.
-Set the environment variable `SITE_URL` to your full address, such as `https://example.com`, to turn on
-canonical links, share images and the image in recipe search data.
+The live address is set in `astro.config.mjs`. Change it there if the domain changes: canonical links, the sitemap,
+share images and structured data all use it.
 The site expects to live at the root of a domain, not in a subfolder.
